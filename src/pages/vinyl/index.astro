@@ -11,14 +11,17 @@ interface VinylRecord {
 	title: string;
 	year?: number;
 	genres?: string[];
+	collection?: string;
 	image?: string;
 	back?: string;
 	vinyl?: string;
+	gallery?: { image: string; label: string }[];
 	discogs?: string;
 	blackscreen?: string;
 	youtubeMusic?: string;
 	bandcamp?: string;
 	fangamer?: string;
+	draft?: boolean;
 }
 
 const recordLinks = [
@@ -35,7 +38,9 @@ const views = [
 	{ value: "list", label: "List", icon: List },
 ];
 
-const { records } = dataJson as { records: VinylRecord[] };
+const allRecords = dataJson.records as VinylRecord[];
+const records = allRecords.filter((record) => !record.draft);
+const hasDrafts = records.length < allRecords.length;
 
 const imageGlob = import.meta.glob<{ default: ImageMetadata }>(
 	"./assets/*.{jpg,jpeg,png,webp,avif}",
@@ -49,10 +54,15 @@ const images: Record<string, ImageMetadata> = Object.fromEntries(
 	),
 );
 
-const sortedRecords = records.toSorted(
-	(a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title),
+// Drafts go last so the eagerly loaded covers are the ones shown by default.
+const sortedRecords = allRecords.toSorted(
+	(a, b) =>
+		Number(a.draft ?? false) - Number(b.draft ?? false) ||
+		(b.year ?? 0) - (a.year ?? 0) ||
+		a.title.localeCompare(b.title),
 );
 const genres = [...new Set(records.flatMap((record) => record.genres ?? []))].sort();
+const collections = [...new Set(records.flatMap((record) => record.collection ?? []))].sort();
 
 const THUMB_SIZE = 160;
 
@@ -65,6 +75,7 @@ async function galleryOf(record: VinylRecord) {
 		{ file: record.image, label: "Cover" },
 		{ file: record.back, label: "Back cover" },
 		{ file: record.vinyl, label: "Vinyl" },
+		...(record.gallery ?? []).map(({ image, label }) => ({ file: image, label })),
 	].filter(({ file }) => file && images[file]);
 
 	return Promise.all(
@@ -89,6 +100,8 @@ const galleries = new Map(
 	),
 );
 
+const maxGallerySize = Math.max(...[...galleries.values()].map((gallery) => gallery.length));
+
 const pageTitle = "My Vinyl Collection";
 const pageDescription =
 	"My vinyl collection, mostly game soundtracks with a few exceptions here and there.";
@@ -108,7 +121,7 @@ const pageDescription =
 		{pageDescription} Curious where it began? Read <a href="#how-it-started">how it started</a>.
 	</p>
 
-	{sortedRecords.length > 0 ? (
+	{records.length > 0 ? (
 		<vinyl-records class="block" data-view="drawer">
 			<form aria-label="Sort and filter records" class="filters gap mx-auto">
 				<div
@@ -132,27 +145,40 @@ const pageDescription =
 				</div>
 				<label>
 					<span class="sr-only">Sort by</span>
-					<select name="sort">
+					<select name="sort" class="custom-select">
 						<option value="year-desc">Newest first</option>
 						<option value="year-asc">Oldest first</option>
 						<option value="title">By Title</option>
 						<option value="artist">By Artist</option>
+						<option value="collection">By Collection</option>
 					</select>
 				</label>
-				{genres.length > 1 && (
-					<label>
-						<span class="sr-only">Genre</span>
-						<select name="genre">
-							<option value="">All genres</option>
-							{genres.map((genre) => (
-								<option>{genre}</option>
-							))}
-						</select>
-					</label>
-				)}
+				<label>
+					<span class="sr-only">Filter</span>
+					<select name="filter" class="custom-select">
+						<option value="">All records</option>
+						{collections.length > 0 && (
+							<optgroup label="Collections">
+								<legend>Collections</legend>
+								{collections.map((collection) => (
+									<option value={`collection:${collection}`}>{collection}</option>
+								))}
+							</optgroup>
+						)}
+						{genres.length > 0 && (
+							<optgroup label="Genres">
+								<legend>Genres</legend>
+								{genres.map((genre) => (
+									<option value={`genre:${genre}`}>{genre}</option>
+								))}
+							</optgroup>
+						)}
+						{hasDrafts && <option value="draft">Coming soon</option>}
+					</select>
+				</label>
 			</form>
 			<p aria-live="polite" class="text-sm text-muted">
-				{sortedRecords.length} {sortedRecords.length === 1 ? "record" : "records"}
+				{records.length} {records.length === 1 ? "record" : "records"}
 			</p>
 			<ul role="list" class="records auto-grid gap scroll-mask" style="--max-col-size: 20rem">
 				{sortedRecords.map((record, i) => (
@@ -161,6 +187,9 @@ const pageDescription =
 						data-artist={record.artist}
 						data-year={record.year}
 						data-genres={record.genres?.join("|")}
+						data-draft={record.draft}
+						hidden={record.draft}
+						data-collection={record.collection}
 					>
 						{record.image && images[record.image] && (
 							<button
@@ -240,7 +269,7 @@ const pageDescription =
 				<img src="data:," alt="" class="gallery-image" />
 				<p class="text-sm"></p>
 				<div class="gallery-thumbs flex gap-sm">
-					{[0, 1, 2].map((index) => (
+					{Array.from({ length: maxGallerySize }, (_, index) => (
 						<button type="button" data-thumb={index} hidden>
 							<img src="data:," alt="" width="72" height="72" />
 						</button>
@@ -312,6 +341,26 @@ const pageDescription =
 
 	.filters select {
 		width: 100%;
+	}
+
+	.filters [name="filter"]::picker(select) {
+		inline-size: min(56rem, 100vw - var(--size-8));
+		position-area: block-end span-inline-start;
+	}
+
+	.filters optgroup {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(var(--col-size, 9rem), 100%), 1fr));
+		gap: var(--size-1) var(--size-3);
+		margin-block: var(--size-6);
+
+		@media (width >= 640px) {
+			--col-size: 12rem;
+		}
+	}
+
+	.filters legend {
+		grid-column: 1 / -1;
 	}
 
 	.view-toggle {
@@ -426,15 +475,16 @@ const pageDescription =
 	}
 
 	[data-view="list"] .records > li:not([hidden]) {
+		--thumb-size: calc(var(--size-16) * 4 / 3);
 		display: grid;
-		grid-template-columns: var(--size-16) 1fr;
+		grid-template-columns: var(--thumb-size) 1fr;
 		align-items: center;
 		column-gap: var(--size-4);
 		padding-block: var(--size-2);
 		border-block-end: 1px solid oklch(from var(--root-fg) l c h / 10%);
 
 		@media (width >= 640px) {
-			grid-template-columns: var(--size-16) 1fr auto;
+			grid-template-columns: var(--thumb-size) 1fr auto;
 		}
 	}
 

@@ -13,6 +13,16 @@ const SORTERS = {
 	artist: (a, b) => a.dataset.artist.localeCompare(b.dataset.artist) || byTitle(a, b),
 	"year-desc": (a, b) => Number(b.dataset.year) - Number(a.dataset.year) || byTitle(a, b),
 	"year-asc": (a, b) => Number(a.dataset.year) - Number(b.dataset.year) || byTitle(a, b),
+	collection: (a, b) => {
+		const [collectionA = "", collectionB = ""] = [a.dataset.collection, b.dataset.collection];
+
+		return (
+			Number(!collectionA) - Number(!collectionB) ||
+			collectionA.localeCompare(collectionB) ||
+			Number(a.dataset.year) - Number(b.dataset.year) ||
+			byTitle(a, b)
+		);
+	},
 };
 
 /**
@@ -125,11 +135,20 @@ class VinylRecords extends HTMLElement {
 	 * Applies the current form values to the list and announces the result.
 	 */
 	update() {
-		const { sort, genre, view } = Object.fromEntries(new FormData(this.form));
+		const { sort, filter, view } = Object.fromEntries(new FormData(this.form));
+		const [type, value] = filter.split(/:(.*)/);
 		this.dataset.view = view;
 
+		const showDrafts = filter === "draft";
+
 		const visible = this.records.filter((record) => {
-			const matches = !genre || record.dataset.genres.split("|").includes(genre);
+			const matches =
+				"draft" in record.dataset === showDrafts &&
+				(!filter ||
+					showDrafts ||
+					(type === "genre"
+						? record.dataset.genres.split("|").includes(value)
+						: record.dataset.collection === value));
 			record.hidden = !matches;
 			return matches;
 		});
@@ -137,7 +156,12 @@ class VinylRecords extends HTMLElement {
 		this.list.append(...this.records.toSorted(SORTERS[sort]));
 		this.list.scrollTo({ left: 0 });
 
-		const total = this.records.length;
+		if (showDrafts) {
+			this.counter.textContent = `${visible.length} coming soon`;
+			return;
+		}
+
+		const total = this.records.filter((record) => !("draft" in record.dataset)).length;
 		const shown = visible.length === total ? total : `${visible.length} of ${total}`;
 		this.counter.textContent = `${shown} ${total === 1 ? "record" : "records"}`;
 	}

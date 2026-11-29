@@ -13,6 +13,7 @@
 @import "@fylgja/form-extend" layer(components);
 @import "@fylgja/input-group" layer(components);
 @import "./gh-alert.css" layer(components);
+@import "./custom-select.css" layer(components);
 
 @import "@fylgja/utilities" layer(utilities);
 

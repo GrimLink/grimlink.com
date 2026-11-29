@@ -1,0 +1,56 @@
+.custom-select,
+.custom-select::picker(select) {
+	appearance: base-select;
+}
+
+.custom-select {
+	&::picker-icon {
+		display: none;
+	}
+
+	/* Height rules from https://jakearchibald.com/2026/goldilocks-select-height/ */
+	&::picker(select) {
+		--viewport-margin: 1em;
+		--min-size: 12em;
+		--max-size: 30em;
+		min-block-size: calc-size(fit-content, min(size, var(--min-size)));
+		max-block-size: calc-size(stretch, min(size, var(--max-size)));
+		margin-block: var(--size-2) var(--viewport-margin);
+		padding: var(--size-3);
+		border: 1px solid var(--form-stroke);
+		border-radius: var(--form-radius, 0.35rem);
+		background: var(--surface-color);
+		color: var(--root-fg);
+		box-shadow: var(--shadow-3);
+		position-try-fallbacks:
+			flip-block,
+			flip-inline,
+			flip-block flip-inline;
+	}
+
+	& option {
+		padding: var(--size-2) var(--size-3);
+		border-radius: var(--form-radius, 0.35rem);
+		white-space: normal;
+		overflow-wrap: anywhere;
+
+		&::checkmark {
+			display: none;
+		}
+
+		&:is(:hover, :focus-visible) {
+			background: color-mix(in oklab, var(--root-fg) 12%, transparent);
+		}
+
+		&:checked {
+			background: var(--brand);
+			color: var(--on-brand);
+		}
+	}
+
+	& legend {
+		padding-inline: var(--size-3);
+		padding-block-end: var(--size-1);
+		font-weight: bold;
+	}
+}
