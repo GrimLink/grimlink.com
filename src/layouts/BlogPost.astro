@@ -3,6 +3,7 @@ import "@/assets/main.css";
 import type { CollectionEntry } from "astro:content";
 
 import Head from "@fylgja/Head.astro";
+import { Font } from "astro:assets";
 import ServiceWorker from "@/components/ServiceWorker.astro";
 import ThemeToggleJs from "@/components/ThemeToggle/script.astro";
 import PageHeader from "@/components/PageHeader.astro";
@@ -66,6 +67,7 @@ const hasTags = tags && tags.length > 0;
 		rss={rssUrl}
 		fediverse="@GrimLink@mastodon.social"
 	>
+		<Font cssVariable="--family-heading" preload={[{ subset: "latin" }]} />
 		<ThemeToggleJs />
 		<Speculation />
 		<slot name="head" />

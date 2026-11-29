@@ -28,6 +28,10 @@
 		container-type: scroll-state;
 	}
 
+	:where(h1, h2, h3, h4) {
+		font-family: var(--family-heading);
+	}
+
 	blockquote {
 		--text-flow: 0;
 

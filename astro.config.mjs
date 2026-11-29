@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { wrapTables, githubAlerts, externalLinks, imageAttributes } from "./markdown-plugins";
@@ -7,6 +7,17 @@ import { animationTimelineFix } from "./lightningcss-fixes";
 export default defineConfig({
 	site: "https://grimlink.com",
 	integrations: [sitemap()],
+	fonts: [
+		{
+			provider: fontProviders.fontsource(),
+			name: "Nunito",
+			cssVariable: "--family-heading",
+			weights: [700],
+			styles: ["normal"],
+			subsets: ["latin", "latin-ext"],
+			fallbacks: ["sans-serif"],
+		},
+	],
 	redirects: {
 		"/feed.xml": "/rss.xml",
 		"/*": "/",
