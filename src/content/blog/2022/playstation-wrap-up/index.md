@@ -4,7 +4,7 @@ description: "My Year on PlayStation in 2022."
 pubDate: "2022-12-25"
 image: "./playstation-wrap-up.jpg"
 tags: ["games", "playstation", "recap"]
-crossPosts:
+discussions:
   mastodon: "109576357238902645"
   instagram: "CmmwEE-DBPD"
 ---

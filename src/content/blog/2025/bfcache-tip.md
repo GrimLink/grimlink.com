@@ -4,7 +4,7 @@ description: "Ever navigate back on a mobile site and find the menu still open?"
 pubDate: "2025-08-12"
 image: "@/assets/gist.jpg"
 tags: ["performance"]
-crossPosts:
+discussions:
   linkedin: "seanvanzuidam_alpinejs-bfcache-example-activity-7360996198435975168-eKqD"
 ---
 

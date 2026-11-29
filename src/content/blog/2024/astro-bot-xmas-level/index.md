@@ -4,7 +4,7 @@ description: "Loving the Xmas themed Astro Bot level, I only wanted more time wi
 pubDate: "2024-12-15"
 image: "./img-1.webp"
 tags: ["games", "playstation", "astrobot"]
-crossPosts:
+discussions:
   bluesky: "3lddtvebiac2o"
   instagram: "DDmX8nWNDsq"
 ---

@@ -4,7 +4,7 @@ description: "How AI brought design tokens back into the spotlight, and how Clau
 pubDate: 2026-07-11
 image: "cover.jpg"
 tags: ["ai", "hyva", "design-tokens"]
-crossPosts:
+discussions:
   bluesky: "3mqf4wyfcnc2h"
   mastodon: "116902404309535754"
   linkedin: "seanvanzuidam_designtokens-hyva-magento2-share-7481750786394238976-D23D"

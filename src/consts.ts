@@ -31,6 +31,15 @@ export const sourceBaseUrls = {
 	instagram: "https://www.instagram.com/p/",
 };
 
+/**
+ * Builds the full URL of a post where a blog post is discussed, from its platform key and post id.
+ * @param key Platform key, such as bluesky or linkedin
+ * @param value Post id, or a full URL for platforms without a base URL
+ * @returns The URL of the discussion
+ */
+export const discussionUrl = (key: string, value: string) =>
+	(sourceBaseUrls[key as keyof typeof sourceBaseUrls] ?? "") + value;
+
 export const myLists = {
 	"Games (Backloggd)": "https://backloggd.com/u/Grimlink/",
 	"Anime (MyAnimelist)": "https://myanimelist.net/profile/GrimLink/",

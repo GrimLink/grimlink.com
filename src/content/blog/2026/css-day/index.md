@@ -5,7 +5,7 @@ image: "photo-of-me-with-kevin.jpg"
 thumb: "css-day-logo.jpg"
 pubDate: 2026-06-14
 tags: ["events", "css", "design-tokens", "fylgjacss", "doom"]
-crossPosts:
+discussions:
   bluesky: "3mobcrpbzlk2s"
   mastodon: "116749685130782791"
   linkedin: "seanvanzuidam_my-first-time-at-css-day-activity-7471980277423292416-29Am"

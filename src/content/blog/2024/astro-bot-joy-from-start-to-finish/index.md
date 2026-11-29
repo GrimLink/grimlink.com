@@ -4,7 +4,7 @@ description: "Astro Bot is a joy from start to finish, what a great game and I c
 pubDate: "2024-09-22"
 image: "./img-1.webp"
 tags: ["games", "playstation", "astrobot"]
-crossPosts:
+discussions:
   bluesky: "3l4qmqo2fxt2c"
   instagram: "DAOD44EoRmu"
 ---

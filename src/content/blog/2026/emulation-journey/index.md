@@ -5,7 +5,7 @@ pubDate: 2026-09-21
 tags: ["games"]
 image: "./phone-controllers.jpg"
 thumb: "./retroid.jpg"
-crossPosts:
+discussions:
   bluesky: "3mw2cc6gqm22m"
   linkedin: "seanvanzuidam_my-journey-with-emulation-through-the-years-share-7508061559487827968-a0qC"
 ---

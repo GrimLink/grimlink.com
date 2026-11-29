@@ -4,7 +4,7 @@ description: "Heading to Webwinkel Vakdagen on March 25th! Hyvä is taking a sta
 pubDate: 2026-03-23
 image: "./image.jpg"
 tags: ["events", "magento2", "hyva"]
-crossPosts:
+discussions:
   linkedin: "seanvanzuidam_ecommerce-magento-hyvaeu-activity-7441798866384998400-D7_k"
 ---
 

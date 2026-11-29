@@ -2,7 +2,7 @@
 title: "Switched to Zed"
 description: "It's rare that I switch editors, but the Zed Editor has completely won me over these past few weeks."
 pubDate: 2026-02-19
-crossPosts:
+discussions:
   bluesky: "3mfa34dxddc2x"
 tags: ["tools", "zed"]
 ---

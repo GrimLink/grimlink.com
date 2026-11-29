@@ -4,7 +4,7 @@ description: "The Last Guardian Collector's Edition is really nice — the statu
 pubDate: 2016-12-08
 image: "img-1.jpg"
 tags: ["games", "playstation", "swag"]
-crossPosts:
+discussions:
   instagram: "BNxap0fjO12"
 ---
 

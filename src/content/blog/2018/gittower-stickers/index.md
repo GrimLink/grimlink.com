@@ -4,7 +4,7 @@ description: "My Tower Git client stickers arrived!"
 pubDate: 2018-02-14
 image: "img-1.jpg"
 tags: ["swag"]
-crossPosts:
+discussions:
   instagram: "BfMMdpoFjYj"
 ---
 

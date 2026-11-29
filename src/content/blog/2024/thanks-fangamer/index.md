@@ -4,7 +4,7 @@ description: ""
 image: "thanks-fangamer.webp"
 tags: ["games", "swag"]
 pubDate: 2024-07-29
-crossPosts:
+discussions:
   bluesky: "3kygmkdoa4d2z"
   instagram: "C-AwC7ftqI6"
 ---

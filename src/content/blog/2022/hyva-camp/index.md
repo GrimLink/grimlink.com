@@ -4,7 +4,7 @@ description: "A day at HyvaCamp — experimenting with View Transitions with Vin
 pubDate: 2022-05-12
 image: "img-1.jpg"
 tags: ["events", "hyva", "magento2"]
-crossPosts:
+discussions:
   instagram: "Cdc1MvBD7g2"
 ---
 

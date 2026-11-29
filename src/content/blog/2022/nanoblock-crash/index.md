@@ -4,7 +4,7 @@ description: "Crash looking blocky"
 image: "./nanoblock-crash.webp"
 tags: ["games", "swag"]
 pubDate: "2022-06-12"
-crossPosts:
+discussions:
   instagram: "CetFrRlDcqA"
 ---
 

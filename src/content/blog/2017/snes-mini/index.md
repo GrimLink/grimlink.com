@@ -4,7 +4,7 @@ description: "The SNES Mini is added to the mini console collection — wonderin
 pubDate: 2017-09-30
 image: "img-1.jpg"
 tags: ["games", "swag", "nintendo"]
-crossPosts:
+discussions:
   instagram: "BZqqGbwFlMd"
 ---
 

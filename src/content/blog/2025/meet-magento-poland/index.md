@@ -4,7 +4,7 @@ description: "What a blast! Meet Magento Poland was an incredible experience and
 pubDate: 2025-11-25
 image: "./img-1.jpg"
 tags: ["events", "magento2", "hyva"]
-crossPosts:
+discussions:
   linkedin: "seanvanzuidam_meetmagentopoland-mm25pl-poznaagm2025-activity-7399440873337327618-Ru5q"
 ---
 

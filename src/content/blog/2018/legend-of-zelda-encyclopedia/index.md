@@ -4,7 +4,7 @@ description: "Proudly completed my Goddess Collection Triforce Books with The Le
 pubDate: 2018-06-21
 image: "img-1.jpg"
 tags: ["games", "swag", "nintendo"]
-crossPosts:
+discussions:
   instagram: "BkS1rHhAQJf"
 ---
 

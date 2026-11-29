@@ -10,7 +10,7 @@ gallery:
     alt: YouTube Music recap of 2025
   - src: ./google-photos-recap.webp
     alt: Google Photos recap of 2025
-crossPosts:
+discussions:
   bluesky: "3m7pgqfy3222m"
   mastodon: "115700627277947494"
   instagram: "DSHwHQTjU-c"

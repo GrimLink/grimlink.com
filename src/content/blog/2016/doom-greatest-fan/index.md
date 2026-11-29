@@ -4,7 +4,7 @@ description: "My greatest fan — loving my new Doom addition!"
 pubDate: 2016-05-14
 image: "img-1.jpg"
 tags: ["games", "swag", "doom"]
-crossPosts:
+discussions:
   instagram: "BFZgkOwNHHt"
 ---
 

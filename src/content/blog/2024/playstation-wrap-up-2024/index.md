@@ -4,7 +4,7 @@ description: "I had a bit more time this year to play games 😁 so this is a go
 pubDate: "2024-12-13"
 image: "./playstation-wrap-up-2024.webp"
 tags: ["games", "playstation", "recap"]
-crossPosts:
+discussions:
   bluesky: "3ld6pxhkgvk2r"
   instagram: "DDg2gObNbPz"
 ---

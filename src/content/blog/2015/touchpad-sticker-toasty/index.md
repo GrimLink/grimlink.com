@@ -4,7 +4,7 @@ description: "Looking good! My custom touchpad sticker from Toasty Stickers arri
 pubDate: 2015-07-22
 image: "img-1.jpg"
 tags: ["games", "playstation", "swag"]
-crossPosts:
+discussions:
   instagram: "5mGJAzNHJo"
 ---
 

@@ -4,7 +4,7 @@ description: "Enjoying the new Imploding Kittens expansion, the new cards are gr
 pubDate: 2016-10-29
 image: "img-1.jpg"
 tags: ["swag"]
-crossPosts:
+discussions:
   instagram: "BMJduh1jkjC"
 ---
 

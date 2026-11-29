@@ -4,7 +4,7 @@ description: "It's always surprising how many sites use div's for accordions. Th
 image: "./facepalm.webp"
 tags: ["a11y", "rant"]
 pubDate: 2025-04-21
-crossPosts:
+discussions:
   bluesky: "3lnd7flvqbs23"
   mastodon: "114376209771823903"
 ---

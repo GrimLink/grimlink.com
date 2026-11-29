@@ -3,7 +3,7 @@ title: "Legend of Zelda: Tears of the Kingdom Trailer"
 description: "Okay the new Legend of Zelda Tears of the Kingdom trailer is pure fire, super hyped for the game!"
 pubDate: "2023-04-13"
 tags: ["games", "nintendo"]
-crossPosts:
+discussions:
   mastodon: "110192434271157210"
 ---
 

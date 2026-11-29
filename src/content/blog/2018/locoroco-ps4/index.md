@@ -4,7 +4,7 @@ description: "Going back to LocoRoco on PS4 feels as great as when I played it o
 pubDate: 2018-11-25
 image: "img-1.jpg"
 tags: ["games", "playstation"]
-crossPosts:
+discussions:
   instagram: "BqnRFBcg7mf"
 ---
 

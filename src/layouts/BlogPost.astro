@@ -20,7 +20,15 @@ import ShareButton from "@fylgja/ShareButton.astro";
 import ShareBluesky from "@fylgja/ShareBluesky.astro";
 
 import PlaceHolderImg from "@/assets/blog.webp";
-import { author, siteTitle, siteDescription, themeColor, isProd, today } from "@/consts";
+import {
+	author,
+	discussionUrl,
+	siteTitle,
+	siteDescription,
+	themeColor,
+	isProd,
+	today,
+} from "@/consts";
 
 type BlogProps = CollectionEntry<"blog">["data"];
 interface Props extends BlogProps {
@@ -40,7 +48,7 @@ const {
 	image,
 	tags = [],
 	gallery,
-	crossPosts,
+	discussions,
 	id,
 	lang = "en",
 	dir = "ltr",
@@ -80,6 +88,10 @@ const hasTags = tags && tags.length > 0;
 			updatedDate={updatedDate}
 			image={image?.src}
 			tags={tags}
+			discussionUrl={
+				discussions &&
+				Object.entries(discussions).map(([key, value]) => discussionUrl(key, value))
+			}
 		/>
 		<SchemaBreadcrumbs
 			items={[
@@ -116,7 +128,7 @@ const hasTags = tags && tags.length > 0;
 			</article>
 			<div class="flex gap align" style={{ "--my": "var(--size-6) 0" }}>
 				<div>
-					{crossPosts && <DiscussionLinks sources={crossPosts} />}
+					{discussions && <DiscussionLinks sources={discussions} />}
 				</div>
 				<div class="inline-flex gap-sm">
 					<ShareBluesky url={new URL(Astro.url)} class="btn --primary" />

@@ -4,7 +4,7 @@ description: "The Platinum Demo for Final Fantasy XV gave a nice feel of the FFX
 pubDate: 2016-03-31
 image: "img-1.jpg"
 tags: ["games", "playstation", "rpg"]
-crossPosts:
+discussions:
   instagram: "BDofM2QtHKa"
 ---
 

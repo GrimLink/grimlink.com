@@ -4,7 +4,7 @@ description: "Can't wait to play Horizon Zero Dawn this weekend!"
 pubDate: 2017-02-28
 image: "img-1.jpg"
 tags: ["games", "playstation", "swag"]
-crossPosts:
+discussions:
   instagram: "BREbfuGlE-k"
 ---
 

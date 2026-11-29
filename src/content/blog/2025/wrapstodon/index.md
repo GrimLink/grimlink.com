@@ -4,7 +4,7 @@ description: "I got the The Stoic archetype!"
 image: "./mastodon.social_GrimLink_wrapstodon_2025.png"
 pubDate: 2025-12-29
 tags: ["recap"]
-crossPosts:
+discussions:
   mastodon: "115802544959372767"
 ---
 

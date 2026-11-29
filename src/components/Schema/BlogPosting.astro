@@ -9,9 +9,10 @@ interface Props {
 	updatedDate?: Date;
 	image?: string;
 	tags?: string[];
+	discussionUrl?: string[];
 }
 
-const { title, description, pubDate, updatedDate, image, tags } = Astro.props;
+const { title, description, pubDate, updatedDate, image, tags, discussionUrl } = Astro.props;
 ---
 
 <Schema
@@ -29,6 +30,7 @@ const { title, description, pubDate, updatedDate, image, tags } = Astro.props;
 		...(updatedDate && { dateModified: updatedDate.toISOString() }),
 		...(image && { image: new URL(image, Astro.site) }),
 		...(tags && { keywords: tags.join(", ") }),
+		...(discussionUrl?.length && { discussionUrl }),
 		mainEntityOfPage: {
 			"@type": "WebPage",
 			"@id": new URL(Astro.url.pathname, Astro.site),

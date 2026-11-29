@@ -4,7 +4,7 @@ description: "My new display cabinet for games and collectibles."
 pubDate: 2019-08-12
 image: "img-1.jpg"
 tags: ["swag", "games"]
-crossPosts:
+discussions:
   instagram: "B1E-TuCI-pQ"
 ---
 

@@ -4,7 +4,7 @@ description: "Loving the TequilaWorks 10th Anniversary artbook — so many memor
 pubDate: 2021-02-01
 image: "img-1.jpg"
 tags: ["games", "swag"]
-crossPosts:
+discussions:
   instagram: "CKwfDpwDJAH"
 ---
 

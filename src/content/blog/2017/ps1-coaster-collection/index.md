@@ -4,7 +4,7 @@ description: "Proudly expanding my PS1 Coaster collection with volumes 2 and 3."
 pubDate: 2017-11-30
 image: "img-1.jpg"
 tags: ["games", "playstation", "swag"]
-crossPosts:
+discussions:
   instagram: "BcIMG3aFlmL"
 ---
 

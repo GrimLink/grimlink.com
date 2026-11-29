@@ -4,7 +4,7 @@ description: "Super awesome that everyone who owns the God of War platinum troph
 pubDate: 2019-01-17
 image: "img-1.jpg"
 tags: ["games", "playstation"]
-crossPosts:
+discussions:
   instagram: "Bsv_Ousgfi-"
 ---
 

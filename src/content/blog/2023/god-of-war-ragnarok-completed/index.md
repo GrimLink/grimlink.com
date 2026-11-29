@@ -4,7 +4,7 @@ description: "So I beat Gná and truly completed God of War Ragnarök. Thank you
 pubDate: "2023-01-21"
 image: "./god-of-war-ragnarok-completed.jpg"
 tags: ["games", "playstation"]
-crossPosts:
+discussions:
   mastodon: "109728068811494108"
   instagram: "CnrvecCjkgw"
 ---

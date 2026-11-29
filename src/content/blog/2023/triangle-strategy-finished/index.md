@@ -4,7 +4,7 @@ description: "Finally had time to finish the extra chapter of Triangle Strategy 
 image: "triangle-strategy-finished.webp"
 tags: ["games", "rpg"]
 pubDate: "2023-09-23"
-crossPosts:
+discussions:
   bluesky: "3ka2wdlrnjb2f"
   mastodon: "111114798815035482"
   instagram: "CxiWbpGIHAt"

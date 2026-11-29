@@ -4,7 +4,7 @@ description: "What an incredible two days at Mage Titans Groningen! Feeling comp
 pubDate: 2025-09-29
 image: "./magetitans.jpg"
 tags: ["events", "magento2", "hyva", "design-tokens"]
-crossPosts:
+discussions:
   linkedin: "seanvanzuidam_magetitansgroningen-magentocommunity-magentoopensource-activity-7378502883903946753-sLp9"
 ---
 

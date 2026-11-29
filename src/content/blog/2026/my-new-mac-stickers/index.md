@@ -3,7 +3,7 @@ title: "My New Mac Sticker!"
 description: "My new Mac is finally rocking its new stickers!"
 image: "my-new-mac-stickers.webp"
 pubDate: 2026-04-04
-crossPosts:
+discussions:
   bluesky: "3miomqo7qxs2h"
   instagram: "DWt0xdNjVig"
 tags: ["tools", "swag", "zed", "games"]

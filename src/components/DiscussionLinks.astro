@@ -1,5 +1,5 @@
 ---
-import { sourceBaseUrls } from "../consts";
+import { discussionUrl } from "@/consts";
 import SocialsIcons from "@/assets/socials.svg?url";
 
 interface Props {
@@ -8,15 +8,11 @@ interface Props {
 
 const { sources } = Astro.props;
 
-const data = Object.entries(sources).map(([key, value]) => {
-	const baseUrl = (sourceBaseUrls as any)[key];
-	const url = baseUrl ? baseUrl + value : value;
-	return {
-		key,
-		url,
-		label: key.charAt(0).toUpperCase() + key.slice(1),
-	};
-});
+const data = Object.entries(sources).map(([key, value]) => ({
+	key,
+	url: discussionUrl(key, value),
+	label: key.charAt(0).toUpperCase() + key.slice(1),
+}));
 ---
 
 <div class="inline-flex align gap-sm">

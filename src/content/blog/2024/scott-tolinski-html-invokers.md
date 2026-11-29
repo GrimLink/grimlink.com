@@ -3,7 +3,7 @@ title: "Scott Tolinski on HTML Invokers"
 description: "This is a great video by Scott Tolinski on HTML Invokers, definitely worth the watch."
 pubDate: "2024-12-07"
 tags: ["html"]
-crossPosts:
+discussions:
   bluesky: "3lcp7d5d4ms2q"
   mastodon: "113610431949509303"
 ---

@@ -4,7 +4,7 @@ description: "I am back in time with this super small NES Mini — sad the EU is
 pubDate: 2016-11-12
 image: "img-1.jpg"
 tags: ["games", "swag", "nintendo"]
-crossPosts:
+discussions:
   instagram: "BMtSjjfDNkL"
 ---
 

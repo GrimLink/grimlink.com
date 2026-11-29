@@ -4,7 +4,7 @@ description: "God of War is obtained! Tutu!"
 pubDate: 2018-04-20
 image: "img-1.jpg"
 tags: ["games", "playstation"]
-crossPosts:
+discussions:
   instagram: "BhzhrETF8Zl"
 ---
 

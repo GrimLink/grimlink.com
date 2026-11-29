@@ -22,7 +22,7 @@ const blog = defineCollection({
 				.optional()
 				.describe("Images shown in a grid below the post, as a path or with alt text"),
 			tags: z.array(z.string()).optional(),
-			crossPosts: z.record(z.string(), z.string()).optional(),
+			discussions: z.record(z.string(), z.string()).optional(),
 		}),
 });
 
