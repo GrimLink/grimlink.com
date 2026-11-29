@@ -5,6 +5,9 @@ pubDate: 2026-10-09
 image: "../../../assets/projects/mage-social.jpg"
 thumb: false
 tags: ["magento2", "hyva", "tools"]
+crossPosts:
+  bluesky: "3mxhmutvya22p"
+  linkedin: "seanvanzuidam_magento2-mageos-hyva-share-7514396861009596417-gezn"
 ---
 
 🚀 Mage 3.0.0 is out, and this one is special.
