@@ -32,9 +32,9 @@
 			"url": "https://tableplus.com/"
 		},
 		{
-			"name": "Ray",
-			"description": "Debugging without var_dump, mostly for PHP.",
-			"url": "https://myray.app/"
+			"name": "Xcode",
+			"description": "Mostly for the iOS Simulator, to test sites in mobile Safari.",
+			"url": "https://developer.apple.com/xcode/"
 		},
 		{
 			"name": "LocalSend",

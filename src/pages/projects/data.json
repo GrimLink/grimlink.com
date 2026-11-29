@@ -134,6 +134,30 @@
 			"status": "inactive"
 		},
 		{
+			"name": "js-fonts-provider",
+			"description": "Self host web fonts from Fontsource, Google Fonts, Bunny Fonts and Fontshare in any Node project.",
+			"url": "https://github.com/fylgja/js-fonts-provider",
+			"status": "active"
+		},
+		{
+			"name": "php-fonts-provider",
+			"description": "Self host web fonts from Fontsource, Google Fonts, Bunny Fonts and Fontshare in any PHP application.",
+			"url": "https://github.com/fylgja/php-fonts-provider",
+			"status": "active"
+		},
+		{
+			"name": "props-builder",
+			"description": "Generate design tokens as CSS custom properties from JavaScript objects.",
+			"url": "https://github.com/fylgja/fylgja/tree/main/props-builder",
+			"status": "active"
+		},
+		{
+			"name": "php-props-builder",
+			"description": "Generate design tokens as CSS custom properties from PHP arrays or JSON. A PHP port of props-builder.",
+			"url": "https://github.com/fylgja/php-props-builder",
+			"status": "active"
+		},
+		{
 			"name": "examples",
 			"description": "Functional examples for using Fylgja with popular tools and frameworks.",
 			"url": "https://github.com/fylgja/examples",

@@ -32,8 +32,9 @@ export const sourceBaseUrls = {
 };
 
 export const myLists = {
-	Backloggd: "https://backloggd.com/u/Grimlink/",
-	MyAnimelist: "https://myanimelist.net/profile/GrimLink/",
+	"Games (Backloggd)": "https://backloggd.com/u/Grimlink/",
+	"Anime (MyAnimelist)": "https://myanimelist.net/profile/GrimLink/",
+	Vinyls: "/vinyl/",
 };
 
 export const projects = [
