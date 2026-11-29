@@ -1,0 +1,184 @@
+<div class="christmas-snow" aria-hidden="true"></div>
+
+<style is:inline>
+	:root {
+		--snow: hsl(210 40% 98%);
+		--snow-edge: hsl(210 30% 82%);
+		--drift: hsl(210 45% 92%);
+		--flake: hsl(205 45% 80%);
+		--snow-bed: hsl(210 40% 85%);
+		--pine-dark: hsl(150 45% 18%);
+		--pine: hsl(140 40% 28%);
+		--pine-light: hsl(130 35% 38%);
+	}
+
+	[data-theme="dark"] {
+		--snow: hsl(0 0% 96%);
+		--snow-edge: hsl(210 15% 55%);
+		--drift: var(--snow);
+		--flake: hsl(210 30% 80% / 40%);
+		--snow-bed: hsl(210 25% 84%);
+	}
+
+	.page-header,
+	.page-footer {
+		position: relative;
+	}
+
+	.page-header::before,
+	.page-header::after,
+	.card::before {
+		content: "";
+		position: absolute;
+		pointer-events: none;
+		background-repeat: repeat-x;
+	}
+
+	/* Needle clumps in three tile sizes, so the repeat is hard to spot */
+	.page-header::before {
+		inset: calc(100% - 6px) 0 auto;
+		z-index: 1;
+		height: 16px;
+		background-image:
+			radial-gradient(9px 7px at 50% 50%, var(--pine-light) 55%, transparent 60%),
+			radial-gradient(11px 8px at 50% 55%, var(--pine) 60%, transparent 65%),
+			radial-gradient(13px 9px at 50% 45%, var(--pine-dark) 65%, transparent 70%);
+		background-size:
+			23px 16px,
+			17px 16px,
+			29px 16px;
+		background-position:
+			5px 0,
+			0 1px,
+			11px -1px;
+	}
+
+	.page-header::after {
+		--tile: 160px 22px;
+		inset: calc(100% - 2px) 0 auto;
+		z-index: 1;
+		height: 22px;
+		background-image:
+			radial-gradient(4px 6px at 20px 12px, hsl(0 80% 55%) 60%, transparent),
+			radial-gradient(10px 12px at 20px 12px, hsl(0 80% 55% / 40%), transparent),
+			radial-gradient(4px 6px at 60px 14px, hsl(45 95% 58%) 60%, transparent),
+			radial-gradient(10px 12px at 60px 14px, hsl(45 95% 58% / 40%), transparent),
+			radial-gradient(4px 6px at 100px 12px, hsl(25 95% 55%) 60%, transparent),
+			radial-gradient(10px 12px at 100px 12px, hsl(25 95% 55% / 40%), transparent),
+			radial-gradient(4px 6px at 140px 14px, hsl(210 85% 60%) 60%, transparent),
+			radial-gradient(10px 12px at 140px 14px, hsl(210 85% 60% / 40%), transparent);
+		background-size: var(--tile);
+	}
+
+	.card:where(:not(img, video, iframe, figure, picture, :has(.card-content))),
+	.card > .card-content:first-child {
+		padding-block-start: calc(var(--card-padding, var(--card-py, 1.25rem)) + 12px);
+	}
+
+	.card::before {
+		inset: 0 0 auto;
+		z-index: 1;
+		height: 12px;
+		background-image:
+			radial-gradient(circle at 50% 0, var(--snow) 9px, transparent 9.5px),
+			radial-gradient(circle at 50% 0, var(--snow) 6px, transparent 6.5px),
+			linear-gradient(var(--snow), var(--snow));
+		background-size:
+			31px 12px,
+			19px 12px,
+			100% 4px;
+		background-position:
+			0 0,
+			9px 0,
+			0 0;
+		filter: drop-shadow(0 1px 0 var(--snow-edge));
+	}
+
+	.page-footer {
+		border-image: linear-gradient(var(--drift), var(--snow-bed)) fill 0 / 0 / 0 100vw;
+		border-block-start-color: transparent;
+
+		> :is(nav, small) {
+			--root-fg: hsl(220 30% 15%);
+			color: var(--root-fg);
+		}
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: -12px 0 auto;
+			height: 12px;
+			pointer-events: none;
+			border-image: linear-gradient(var(--drift), var(--drift)) fill 0 / 0 / 0 100vw;
+			mask:
+				radial-gradient(circle at 50% 100%, #000 9px, transparent 9.5px) 0 0 / 31px 12px repeat-x,
+				radial-gradient(circle at 50% 100%, #000 6px, transparent 6.5px) 9px 0 / 19px 12px repeat-x,
+				linear-gradient(#000, #000) 0 100% / 100% 4px no-repeat;
+			mask-clip: no-clip;
+		}
+	}
+
+	.christmas-snow {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.christmas-snow {
+			display: block;
+			position: fixed;
+			inset: 0;
+			z-index: -1;
+			overflow: clip;
+			pointer-events: none;
+			contain: strict;
+
+			/* Each layer is painted once, a tile taller than the screen, and only moved with translate */
+			&::before,
+			&::after {
+				--tile-y: 509px;
+				content: "";
+				position: absolute;
+				inset: calc(var(--tile-y) * -1) 0 0;
+				background-image:
+					radial-gradient(3px 3px at 37px 52px, var(--flake) 80%, transparent),
+					radial-gradient(2px 2px at 291px 18px, var(--flake) 80%, transparent),
+					radial-gradient(2.5px 2.5px at 158px 211px, var(--flake) 80%, transparent),
+					radial-gradient(2px 2px at 412px 167px, var(--flake) 80%, transparent),
+					radial-gradient(3px 3px at 503px 339px, var(--flake) 80%, transparent),
+					radial-gradient(2px 2px at 76px 402px, var(--flake) 80%, transparent),
+					radial-gradient(2.5px 2.5px at 347px 461px, var(--flake) 80%, transparent);
+				background-size: 557px var(--tile-y);
+				will-change: translate;
+				animation: christmas-snow 20s linear infinite;
+			}
+
+			&::after {
+				--tile-y: 691px;
+				background-size: 743px var(--tile-y);
+				background-position: 211px 0;
+				opacity: 0.5;
+				animation-duration: 34s;
+			}
+		}
+	}
+
+	@keyframes christmas-snow {
+		to {
+			translate: 0 var(--tile-y);
+		}
+	}
+
+	@media print {
+		.christmas-snow,
+		.page-header::before,
+		.page-header::after,
+		.card::before,
+		.page-footer::before {
+			display: none;
+		}
+
+		.page-footer {
+			border-image: none;
+		}
+	}
+</style>
