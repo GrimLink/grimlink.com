@@ -5,6 +5,10 @@ pubDate: 2026-11-29
 tags: ["recap", "events", "magento2", "fylgjacss", "a11y"]
 image: "mmde.jpg"
 thumb: "sean-cartoon.jpg"
+discussions:
+  bluesky: "3n3hj7v5ffk2y"
+  mastodon: "117700395466424263"
+  linkedin: "seanvanzuidam_meetmagento-magento2-fylgjacss-share-7532825927874170880-Cjm2"
 ---
 
 So it has been a bit quiet on my blog for the last two months, but the site itself has been very active with a lot of updates.

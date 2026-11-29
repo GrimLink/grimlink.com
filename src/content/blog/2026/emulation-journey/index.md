@@ -7,6 +7,7 @@ image: "./phone-controllers.jpg"
 thumb: "./retroid.jpg"
 discussions:
   bluesky: "3mw2cc6gqm22m"
+  mastodon: "117313466800877055"
   linkedin: "seanvanzuidam_my-journey-with-emulation-through-the-years-share-7508061559487827968-a0qC"
 ---
 
