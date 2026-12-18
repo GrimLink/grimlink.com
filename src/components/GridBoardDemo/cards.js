@@ -76,7 +76,7 @@ function body(card, text) {
 				.join("")}</ul>
 				<form class="checklist-add flex gap-sm" data-checklist-add>
 					<label for="${card.id}-task" class="sr-only">${text.newTask}</label>
-					<input id="${card.id}-task" name="task" placeholder="${text.newTask}" required>
+					<input id="${card.id}-task" name="task" placeholder="${text.newTask}">
 					<button type="submit">${text.addTask}</button>
 				</form>`;
 		case "actions":
