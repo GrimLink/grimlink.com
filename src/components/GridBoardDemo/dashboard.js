@@ -5,6 +5,14 @@ import { CARD_TYPES, DEFAULT_CARDS, GRID_LABELS, TEXT } from "./content.js";
  * @typedef {import("./content.js").Card} Card
  * @typedef {typeof TEXT.en} Text
  * @typedef {import("@grimlink/grid-board").GridBoard} GridBoard
+ * @typedef {ReturnType<GridBoard["serialize"]>} Layout
+ */
+
+/**
+ * @typedef {object} Step
+ * @property {Layout} layout The layout before the change.
+ * @property {HTMLElement} [removed] An item the change removed, put back on undo.
+ * @property {HTMLElement} [added] An item the change added, taken out on undo.
  */
 
 /**
@@ -100,11 +108,18 @@ export function mountDashboard({
 	const viewOnly = document.querySelectorAll("[data-view-only]");
 	/** @type {NodeListOf<HTMLElement>} */
 	const editOnly = document.querySelectorAll("[data-edit-only]");
+	/** @type {HTMLButtonElement|null} */
+	const undoButton = document.querySelector('[data-action="undo"]');
 	const saved = readStorage(`${storageKey}:lang`);
 	/** @type {"en"|"nl"} */
 	let lang = saved === "nl" ? "nl" : "en";
 	/** @type {Card[]|null} */
 	let snapshot = null;
+	/** @type {Step[]} */
+	const history = [];
+	/** @type {Layout} */
+	let last = [];
+	let paused = false;
 
 	/**
 	 * Returns the cards with their current layout, in reading order.
@@ -145,11 +160,6 @@ export function mountDashboard({
 				el.setAttribute(name, String(value));
 			}
 		});
-		el.querySelectorAll("[data-remove]").forEach((button) => {
-			if (button instanceof HTMLElement) {
-				button.hidden = !board.editing;
-			}
-		});
 
 		return el;
 	}
@@ -159,9 +169,94 @@ export function mountDashboard({
 	 * @returns {void}
 	 */
 	function render(cards) {
+		// The grid adopts the new children in a mutation observer, so the changes it reports come in after this call
+		paused = true;
 		board.replaceChildren(
 			...cards.filter((card) => CARD_TYPES[card.type]).map(build),
 		);
+		setTimeout(() => {
+			paused = false;
+			clearHistory();
+		});
+	}
+
+	/**
+	 * Forgets every undo step and takes the current layout as the starting point.
+	 * @returns {void}
+	 */
+	function clearHistory() {
+		history.length = 0;
+		last = board.serialize();
+		updateEditRows();
+	}
+
+	/**
+	 * Records the layout before a change as an undo step.
+	 * @param {Omit<Step, "layout">} [step]
+	 * @returns {void}
+	 */
+	function record(step = {}) {
+		const layout = board.serialize();
+
+		if (
+			step.removed ||
+			step.added ||
+			JSON.stringify(layout) !== JSON.stringify(last)
+		) {
+			history.push({ ...step, layout: last });
+			last = layout;
+		}
+
+		updateEditRows();
+	}
+
+	/**
+	 * Runs a layout change that is recorded by hand, so `grid:change` does not record it too.
+	 * @param {() => void} change
+	 * @returns {void}
+	 */
+	function quietly(change) {
+		paused = true;
+		change();
+		paused = false;
+	}
+
+	function undo() {
+		const step = history.pop();
+
+		if (!step) {
+			return;
+		}
+
+		quietly(() => {
+			if (step.removed) {
+				board.addItem(step.removed);
+			}
+
+			if (step.added) {
+				board.removeItem(step.added);
+			}
+
+			board.load(step.layout);
+		});
+		last = board.serialize();
+		updateEditRows();
+	}
+
+	/**
+	 * Keeps an empty row below the items while editing, so there is always room to drop one there.
+	 * @returns {void}
+	 */
+	function updateEditRows() {
+		if (undoButton) {
+			undoButton.disabled = !history.length;
+		}
+
+		if (board.editing) {
+			board.setAttribute("min-row", String(board.engine.getRows() + 1));
+		} else {
+			board.removeAttribute("min-row");
+		}
 	}
 
 	/**
@@ -191,9 +286,7 @@ export function mountDashboard({
 		board.editing = editing;
 		for (const el of viewOnly) el.hidden = editing;
 		for (const el of editOnly) el.hidden = !editing;
-		for (const el of board.querySelectorAll("[data-remove]")) {
-			if (el instanceof HTMLElement) el.hidden = !editing;
-		}
+		clearHistory();
 	}
 
 	function startEditing() {
@@ -230,6 +323,13 @@ export function mountDashboard({
 		}
 	}
 
+	// A pointer drag or a pick up reports every step, record only the drop that ends it
+	board.addEventListener("grid:change", () => {
+		if (board.editing && !paused && !board.hasAttribute("data-grid-busy")) {
+			record();
+		}
+	});
+
 	const stored = readStorage(storageKey);
 
 	render(Array.isArray(stored) ? stored : DEFAULT_CARDS);
@@ -258,7 +358,8 @@ export function mountDashboard({
 			const item = remove.closest("[data-grid-item]");
 
 			if (item instanceof HTMLElement) {
-				board.removeItem(item);
+				quietly(() => board.removeItem(item));
+				record({ removed: item });
 				focusFirst(document, '[data-action="add"]');
 			}
 
@@ -275,21 +376,26 @@ export function mountDashboard({
 			case "cancel":
 				cancel();
 				break;
+			case "undo":
+				undo();
+				break;
 			case "compact":
-				board.compact();
+				quietly(() => board.compact());
+				record();
 				break;
 			case "reset":
 				writeStorage(storageKey, null);
 				render(DEFAULT_CARDS);
 				break;
 			case "add": {
-				const type = action?.getAttribute("data-card-type") ?? "notes";
+				const type = action?.getAttribute("data-card-type") ?? "checklist";
 				const el = build({
 					id: `${type}-${Date.now().toString(36)}`,
 					type,
 				});
 
-				board.addItem(el);
+				quietly(() => board.addItem(el));
+				record({ added: el });
 				el.focus();
 				break;
 			}

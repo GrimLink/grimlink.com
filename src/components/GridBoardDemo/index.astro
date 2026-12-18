@@ -1,5 +1,5 @@
 ---
-import { LayoutDashboard, Plus } from "@lucide/astro";
+import { LayoutDashboard, Plus, Undo2 } from "@lucide/astro";
 import "./demo.css";
 ---
 
@@ -15,12 +15,12 @@ import "./demo.css";
 		<div class="flex-wrap align gap-sm" role="toolbar" aria-label="Dashboard">
 			<button type="button" data-action="edit" data-view-only>
 				<LayoutDashboard size={20} aria-hidden="true" />
-				<span data-text="edit">Edit layout</span>
+				<span data-text="edit">Customize dashboard</span>
 			</button>
 			<span class="flex-wrap align gap-sm" data-edit-only hidden>
 				<button type="button" popovertarget="grid-board-add-menu">
 					<Plus size={20} aria-hidden="true" />
-					<span data-text="add">Add card</span>
+					<span data-text="add">Add widget</span>
 				</button>
 				<menu
 					id="grid-board-add-menu"
@@ -29,6 +29,10 @@ import "./demo.css";
 					data-add-menu
 					style="--btn-stroke: transparent; --popover-padding: 0.25rem; --popover-offset: 0.25rem 0; --size-x: 14rem;"
 				></menu>
+				<button type="button" data-action="undo" disabled>
+					<Undo2 size={20} aria-hidden="true" />
+					<span data-text="undo">Undo</span>
+				</button>
 				<button type="button" data-action="compact" data-text="compact">Close gaps</button>
 				<button type="button" data-action="reset" data-text="reset">Reset</button>
 				<button type="button" data-action="cancel" data-text="cancel">Cancel</button>
@@ -37,7 +41,7 @@ import "./demo.css";
 		</div>
 	</div>
 	<p class="hint" data-edit-only hidden data-text="hint"></p>
-	<grid-board columns="12" stack-below="48rem"></grid-board>
+	<grid-board columns="4" max-row="60" stack-below="48rem"></grid-board>
 	<div class="toast-region grid gap-sm" role="status" data-toast-region></div>
 </div>
 

@@ -30,7 +30,7 @@
 	}
 
 	grid-board {
-		--grid-cell-height: 5.5rem;
+		--grid-cell-height: 3.75rem;
 		--grid-gap: var(--size-4);
 		--grid-placeholder-bg: color-mix(in oklab, var(--brand) 12%, transparent);
 		--grid-placeholder-stroke: var(--brand);
@@ -40,6 +40,7 @@
 	}
 
 	.card {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 	}
@@ -50,14 +51,10 @@
 	}
 
 	.card-header {
-		display: flex;
-		gap: var(--size-2);
-		align-items: center;
-		padding: var(--size-3) var(--size-3) 0 var(--size-5);
+		padding: var(--size-4) var(--size-5) 0;
 	}
 
 	.card-header h3 {
-		flex: 1;
 		margin: 0;
 		font-size: var(--font-size-3);
 	}
@@ -69,8 +66,39 @@
 		overflow: auto;
 	}
 
+	.card-footer {
+		padding: 0 var(--size-5) var(--size-4);
+		text-align: end;
+
+		a {
+			display: inline-flex;
+			gap: var(--size-1);
+			align-items: center;
+		}
+	}
+
+	/* Covers the widget while editing, so a touch drag can start anywhere on it */
+	.edit-overlay {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: start;
+		justify-content: end;
+		padding: var(--size-3);
+		border-radius: inherit;
+	}
+
+	grid-board:not([editing]) .edit-overlay {
+		display: none;
+	}
+
+	grid-board > :is(:hover, [data-grid-active]) .edit-overlay {
+		outline: 2px solid var(--brand);
+	}
+
 	.remove {
 		--btn-color: var(--form-error-color);
+		--btn-bg: var(--root-bg);
 		--btn-stroke: transparent;
 	}
 
@@ -95,14 +123,19 @@
 
 	.kpi-value {
 		margin-block: 0 var(--size-2);
-		font-size: var(--font-size-6);
+		font-size: var(--font-size-7);
 		font-weight: 700;
 		line-height: 1.1;
 	}
 
-	.kpi-delta {
+	.kpi-detail {
 		margin: 0;
 		font-size: var(--font-size-1);
+	}
+
+	.period {
+		margin-block-end: var(--size-3);
+		inline-size: auto;
 	}
 
 	/* Fylgja UI: bar chart, vertical variant */
@@ -135,170 +168,6 @@
 				block-size: calc(var(--value) / var(--max) * (100% - 1lh));
 				border-radius: var(--radius-2, 0.25rem);
 				background: var(--bar-color);
-			}
-		}
-	}
-
-	/* Fylgja UI: donut chart */
-	.donut-chart {
-		--donut-size: 6rem;
-		--donut-hole: 58%;
-		--donut-gap: 1deg;
-		container-type: inline-size;
-		margin: 0;
-
-		ul {
-			align-content: center;
-			min-block-size: var(--donut-size);
-			margin: 0;
-			padding-inline-start: calc(var(--donut-size) + 2rem);
-		}
-
-		li {
-			--slice-color: oklch(68% calc(0.19 * var(--chroma, 1)) var(--hue));
-
-			&:nth-child(3n + 1) {
-				--hue: var(--hue-blue);
-			}
-
-			&:nth-child(3n + 2) {
-				--hue: var(--hue-teal);
-			}
-
-			&:nth-child(3n + 3) {
-				--hue: var(--hue-orange);
-			}
-
-			&::marker {
-				color: var(--slice-color);
-			}
-
-			&::before {
-				--_from: calc(var(--from) * 3.6deg + var(--donut-gap) / 2);
-				--_to: calc(var(--to) * 3.6deg - var(--donut-gap) / 2);
-				content: "";
-				position: absolute;
-				inset-block: 0;
-				inset-inline-start: 0;
-				inline-size: var(--donut-size);
-				block-size: var(--donut-size);
-				margin-block: auto;
-				border-radius: 50%;
-				background: conic-gradient(
-					transparent var(--_from),
-					var(--slice-color) 0 var(--_to),
-					transparent 0
-				);
-				mask: radial-gradient(
-					closest-side,
-					transparent var(--donut-hole),
-					#000 calc(var(--donut-hole) + 1px)
-				);
-			}
-		}
-
-		@container (inline-size < 18rem) {
-			ul {
-				padding-block-start: calc(var(--donut-size) + 1rem);
-				padding-inline-start: 1.5rem;
-			}
-
-			li::before {
-				inset-block-end: auto;
-				inset-inline-start: calc(50% - var(--donut-size) / 2 - 1.5rem);
-			}
-		}
-	}
-
-	/* Fylgja UI: gauge */
-	.gauge {
-		--gauge-size: 8rem;
-		--gauge-thickness: 0.22;
-	}
-
-	@supports (width: attr(x type(<length>))) {
-		.gauge meter {
-			--_min: attr(min type(<number>), 0);
-			--_max: attr(max type(<number>), 1);
-			--_value: clamp(
-				var(--_min),
-				attr(value type(<number>), 0),
-				var(--_max)
-			);
-			--_low: attr(low type(<number>), var(--_min));
-			--_high: attr(high type(<number>), var(--_max));
-			--_optimum: attr(
-				optimum
-				type(<number>),
-				calc((var(--_min) + var(--_max)) / 2)
-			);
-		}
-
-		.gauge {
-			:is(meter, span) {
-				grid-area: 1 / 1;
-				margin-block-end: calc(var(--gauge-size) / -6);
-			}
-
-			meter {
-				--_fill: calc(
-					(var(--_value) - var(--_min)) /
-					(var(--_max) - var(--_min))
-				);
-				--_region: calc(
-					1 -
-					max(0, sign(var(--_low) - var(--_value))) +
-					max(0, sign(var(--_value) - var(--_high)))
-				);
-				--_best: calc(
-					1 -
-					max(0, sign(var(--_low) - var(--_optimum))) +
-					max(0, sign(var(--_optimum) - var(--_high)))
-				);
-				--_distance: abs(var(--_region) - var(--_best));
-				--_color: color-mix(
-					in oklab,
-					var(--error, #e00) calc(max(0, var(--_distance) - 1) * 100%),
-					color-mix(
-						in oklab,
-						var(--warning, #ffb900)
-							calc(min(1, var(--_distance)) * 100%),
-						var(--success, #107c10)
-					)
-				);
-				--_track: color-mix(in oklab, var(--root-bg) 85%, var(--root-fg));
-				--_cap: calc(var(--gauge-size) * var(--gauge-thickness) / 4);
-				--_arc: calc(50% * (1 - var(--gauge-thickness) / 2));
-				--_end: calc(-135deg + var(--_fill) * 270deg);
-				inline-size: var(--gauge-size);
-				block-size: var(--gauge-size);
-				border-radius: 50%;
-				background:
-					radial-gradient(
-						circle at calc(50% + sin(var(--_end)) * var(--_arc))
-							calc(50% - cos(var(--_end)) * var(--_arc)),
-						var(--_color) calc(var(--_cap) - 0.5px),
-						transparent calc(var(--_cap) + 0.5px)
-					),
-					conic-gradient(
-						from -135deg,
-						var(--_color) calc(var(--_fill) * 270deg),
-						var(--_track) 0 270deg,
-						transparent 0
-					);
-				mask: radial-gradient(
-					closest-side,
-					transparent calc((1 - var(--gauge-thickness)) * 100%),
-					#000 calc((1 - var(--gauge-thickness)) * 100% + 1px)
-				);
-
-				&::-webkit-meter-bar {
-					visibility: hidden;
-				}
-
-				&::-moz-meter-bar {
-					visibility: hidden;
-				}
 			}
 		}
 	}
@@ -346,18 +215,73 @@
 		}
 	}
 
-	.tasks {
+	.checklist {
 		display: grid;
+		gap: var(--size-2);
+		margin: 0 0 var(--size-4);
+		padding: 0;
+
+		label {
+			display: flex;
+			gap: var(--size-2);
+			align-items: center;
+		}
+
+		label:has(:checked) {
+			text-decoration: line-through;
+			color: color-mix(in oklab, currentColor 60%, transparent);
+		}
+	}
+
+	.checklist-add input {
+		flex: 1;
+		min-inline-size: 0;
+	}
+
+	.launchpad {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
 		gap: var(--size-2);
 		margin: 0;
 		padding: 0;
 
-		li {
-			display: flex;
+		a {
+			display: grid;
 			gap: var(--size-2);
-			align-items: center;
-			justify-content: space-between;
+			place-items: center;
+			padding: var(--size-4) var(--size-2);
+			border-radius: 0.75rem;
+			background: color-mix(in oklab, var(--brand) 10%, transparent);
+			color: inherit;
+			text-align: center;
+			text-decoration: none;
 		}
+
+		a:hover {
+			background: color-mix(in oklab, var(--brand) 18%, transparent);
+		}
+
+		svg {
+			color: var(--brand);
+		}
+	}
+
+	.nowrap {
+		white-space: nowrap;
+	}
+
+	.sku {
+		display: block;
+		font-weight: normal;
+		color: color-mix(in oklab, currentColor 70%, transparent);
+	}
+
+	.empty {
+		margin: 0;
+		padding: var(--size-3) var(--size-4);
+		border-inline-start: 3px solid var(--brand);
+		border-radius: 0.5rem;
+		background: color-mix(in oklab, var(--brand) 10%, transparent);
 	}
 
 	.toast {
