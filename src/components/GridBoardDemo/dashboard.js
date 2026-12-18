@@ -56,7 +56,7 @@ function focusFirst(root, selector) {
 }
 
 /**
- * Wires up the demo dashboard: edit, save, cancel, add, remove, reset,
+ * Wires up the demo dashboard: edit, save, cancel, undo, add, remove,
  * persistence and the language switch. Each demo only provides the card markup.
  * @param {object} options
  * @param {string} options.storageKey
@@ -382,10 +382,6 @@ export function mountDashboard({
 			case "compact":
 				quietly(() => board.compact());
 				record();
-				break;
-			case "reset":
-				writeStorage(storageKey, null);
-				render(DEFAULT_CARDS);
 				break;
 			case "add": {
 				const type = action?.getAttribute("data-card-type") ?? "checklist";

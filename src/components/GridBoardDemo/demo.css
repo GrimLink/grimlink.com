@@ -138,19 +138,43 @@
 		inline-size: auto;
 	}
 
-	/* Fylgja UI: bar chart, vertical variant */
+	/* Fylgja UI: bar chart */
 	.bar-chart {
 		--table-py: 0.25rem;
-		--table-px: 0;
+		--table-px: 0 0.5rem;
 		--table-stroke: transparent;
 		--bar-color: var(--brand);
-		--bar-size: 100%;
-		inline-size: 100%;
+		--bar-size: 1.25rem;
+		--bar-label-size: 9rem;
+		--bar-value-size: 3rem;
 		font-size: var(--font-size-1);
+
+		tr {
+			grid-template-columns: var(--bar-label-size) 1fr;
+		}
 
 		:is(th, td) {
 			background: none;
 		}
+
+		tbody td {
+			align-items: center;
+
+			&::before {
+				content: "";
+				flex: none;
+				inline-size: calc(var(--value) / var(--max) * (100% - var(--bar-value-size)));
+				block-size: var(--bar-size);
+				border-radius: var(--radius-2, 0.25rem);
+				background: var(--bar-color);
+			}
+		}
+	}
+
+	.bar-chart.--vertical {
+		--table-px: 0;
+		--bar-size: 100%;
+		inline-size: 100%;
 
 		tbody tr {
 			flex: 1;
@@ -162,12 +186,173 @@
 			justify-content: end;
 
 			&::before {
-				content: "";
 				order: 1;
 				inline-size: var(--bar-size);
 				block-size: calc(var(--value) / var(--max) * (100% - 1lh));
-				border-radius: var(--radius-2, 0.25rem);
-				background: var(--bar-color);
+			}
+		}
+	}
+
+	/* Fylgja UI: donut chart */
+	.donut-chart {
+		--donut-size: 6rem;
+		--donut-hole: 58%;
+		--donut-gap: 1deg;
+		container-type: inline-size;
+		margin: 0;
+
+		ul {
+			align-content: center;
+			min-block-size: var(--donut-size);
+			margin: 0;
+			padding-inline-start: calc(var(--donut-size) + 2rem);
+		}
+
+		li {
+			--slice-color: oklch(68% calc(0.19 * var(--chroma, 1)) var(--hue));
+
+			&:nth-child(3n + 1) {
+				--hue: var(--hue-blue);
+			}
+
+			&:nth-child(3n + 2) {
+				--hue: var(--hue-teal);
+			}
+
+			&:nth-child(3n + 3) {
+				--hue: var(--hue-orange);
+			}
+
+			&::marker {
+				color: var(--slice-color);
+			}
+
+			&::before {
+				--_from: calc(var(--from) * 3.6deg + var(--donut-gap) / 2);
+				--_to: calc(var(--to) * 3.6deg - var(--donut-gap) / 2);
+				content: "";
+				position: absolute;
+				inset-block: 0;
+				inset-inline-start: 0;
+				inline-size: var(--donut-size);
+				block-size: var(--donut-size);
+				margin-block: auto;
+				border-radius: 50%;
+				background: conic-gradient(
+					transparent var(--_from),
+					var(--slice-color) 0 var(--_to),
+					transparent 0
+				);
+				mask: radial-gradient(
+					closest-side,
+					transparent var(--donut-hole),
+					#000 calc(var(--donut-hole) + 1px)
+				);
+			}
+		}
+
+		@container (inline-size < 18rem) {
+			ul {
+				padding-block-start: calc(var(--donut-size) + 1rem);
+				padding-inline-start: 1.5rem;
+			}
+
+			li::before {
+				inset-block-end: auto;
+				inset-inline-start: calc(50% - var(--donut-size) / 2 - 1.5rem);
+			}
+		}
+	}
+
+	/* Fylgja UI: gauge */
+	.gauge {
+		--gauge-size: 8rem;
+		--gauge-thickness: 0.22;
+	}
+
+	@supports (width: attr(x type(<length>))) {
+		.gauge meter {
+			--_min: attr(min type(<number>), 0);
+			--_max: attr(max type(<number>), 1);
+			--_value: clamp(
+				var(--_min),
+				attr(value type(<number>), 0),
+				var(--_max)
+			);
+			--_low: attr(low type(<number>), var(--_min));
+			--_high: attr(high type(<number>), var(--_max));
+			--_optimum: attr(
+				optimum
+				type(<number>),
+				calc((var(--_min) + var(--_max)) / 2)
+			);
+		}
+
+		.gauge {
+			:is(meter, span) {
+				grid-area: 1 / 1;
+				margin-block-end: calc(var(--gauge-size) / -6);
+			}
+
+			meter {
+				--_fill: calc(
+					(var(--_value) - var(--_min)) /
+					(var(--_max) - var(--_min))
+				);
+				--_region: calc(
+					1 -
+					max(0, sign(var(--_low) - var(--_value))) +
+					max(0, sign(var(--_value) - var(--_high)))
+				);
+				--_best: calc(
+					1 -
+					max(0, sign(var(--_low) - var(--_optimum))) +
+					max(0, sign(var(--_optimum) - var(--_high)))
+				);
+				--_distance: abs(var(--_region) - var(--_best));
+				--_color: color-mix(
+					in oklab,
+					var(--error, #e00) calc(max(0, var(--_distance) - 1) * 100%),
+					color-mix(
+						in oklab,
+						var(--warning, #ffb900)
+							calc(min(1, var(--_distance)) * 100%),
+						var(--success, #107c10)
+					)
+				);
+				--_track: color-mix(in oklab, var(--root-bg) 85%, var(--root-fg));
+				--_cap: calc(var(--gauge-size) * var(--gauge-thickness) / 4);
+				--_arc: calc(50% * (1 - var(--gauge-thickness) / 2));
+				--_end: calc(-135deg + var(--_fill) * 270deg);
+				inline-size: var(--gauge-size);
+				block-size: var(--gauge-size);
+				border-radius: 50%;
+				background:
+					radial-gradient(
+						circle at calc(50% + sin(var(--_end)) * var(--_arc))
+							calc(50% - cos(var(--_end)) * var(--_arc)),
+						var(--_color) calc(var(--_cap) - 0.5px),
+						transparent calc(var(--_cap) + 0.5px)
+					),
+					conic-gradient(
+						from -135deg,
+						var(--_color) calc(var(--_fill) * 270deg),
+						var(--_track) 0 270deg,
+						transparent 0
+					);
+				mask: radial-gradient(
+					closest-side,
+					transparent calc((1 - var(--gauge-thickness)) * 100%),
+					#000 calc((1 - var(--gauge-thickness)) * 100% + 1px)
+				);
+
+				&::-webkit-meter-bar {
+					visibility: hidden;
+				}
+
+				&::-moz-meter-bar {
+					visibility: hidden;
+				}
 			}
 		}
 	}
@@ -238,7 +423,7 @@
 		min-inline-size: 0;
 	}
 
-	.launchpad {
+	.quick-actions {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
 		gap: var(--size-2);

@@ -1,5 +1,5 @@
 /**
- * @typedef {"customers"|"checklist"|"launchpad"|"aov"|"sales"|"products"|"activity"|"carts"} CardKind
+ * @typedef {"customers"|"checklist"|"actions"|"aov"|"sales"|"bestsellers"|"channels"|"target"|"products"|"activity"|"carts"} CardKind
  */
 
 /**
@@ -25,9 +25,12 @@
 export const CARD_TYPES = {
 	customers: { kind: "customers", w: 1, h: 7, minH: 4 },
 	checklist: { kind: "checklist", w: 1, h: 7, minH: 4 },
-	launchpad: { kind: "launchpad", w: 1, h: 4, minH: 4 },
+	actions: { kind: "actions", w: 1, h: 4, minH: 4 },
 	aov: { kind: "aov", w: 1, h: 4, minH: 4 },
 	sales: { kind: "sales", w: 2, h: 5, minH: 4 },
+	bestsellers: { kind: "bestsellers", w: 2, h: 4, minH: 3 },
+	channels: { kind: "channels", w: 1, h: 5, minH: 4 },
+	target: { kind: "target", w: 1, h: 5, minH: 4 },
 	products: { kind: "products", w: 2, h: 7, minH: 4 },
 	activity: { kind: "activity", w: 1, h: 7, minH: 4 },
 	carts: { kind: "carts", w: 1, h: 4, minH: 3 },
@@ -37,12 +40,15 @@ export const CARD_TYPES = {
 export const DEFAULT_CARDS = [
 	{ id: "customers", type: "customers", x: 0, y: 0 },
 	{ id: "checklist", type: "checklist", x: 1, y: 0 },
-	{ id: "launchpad", type: "launchpad", x: 2, y: 0 },
+	{ id: "actions", type: "actions", x: 2, y: 0 },
 	{ id: "aov", type: "aov", x: 3, y: 0 },
 	{ id: "sales", type: "sales", x: 2, y: 4 },
-	{ id: "products", type: "products", x: 0, y: 7 },
-	{ id: "activity", type: "activity", x: 2, y: 9 },
-	{ id: "carts", type: "carts", x: 3, y: 9 },
+	{ id: "bestsellers", type: "bestsellers", x: 0, y: 7 },
+	{ id: "channels", type: "channels", x: 2, y: 9 },
+	{ id: "target", type: "target", x: 3, y: 9 },
+	{ id: "products", type: "products", x: 0, y: 11 },
+	{ id: "activity", type: "activity", x: 2, y: 14 },
+	{ id: "carts", type: "carts", x: 3, y: 14 },
 ];
 
 /** Numbers are the same in every language, labels come from `TEXT`. */
@@ -59,6 +65,15 @@ export const DATA = {
 	},
 	sales: [4200, 6100, 3900, 7400, 5600, 8800, 6900],
 	salesMax: 10000,
+	bestsellers: [
+		{ name: "Lepo Armchair", sold: 142 },
+		{ name: "Fjord Side Table", sold: 96 },
+		{ name: "Ask Floor Lamp", sold: 71 },
+		{ name: "Runa Throw", sold: 38 },
+	],
+	bestsellersMax: 160,
+	channels: [58, 27, 15],
+	target: 72,
 	products: [
 		{ name: "Lepo Armchair", sku: "chair-lepo-cream", updated: 2 },
 		{ name: "Fjord Side Table", sku: "table-fjord-oak", updated: 4 },
@@ -72,7 +87,6 @@ export const TEXT = {
 		edit: "Customize dashboard",
 		save: "Save",
 		cancel: "Cancel",
-		reset: "Reset",
 		undo: "Undo",
 		compact: "Close gaps",
 		add: "Add widget",
@@ -82,9 +96,12 @@ export const TEXT = {
 		hint: "Drag a widget, or focus it and use the arrow keys. On touch, drag from anywhere on the widget. Enter saves and Escape cancels, unless a widget has the key.",
 		customers: "New customers",
 		checklist: "Checklist",
-		launchpad: "Launchpad",
+		actions: "Quick actions",
 		aov: "Average order value",
 		sales: "Sales this week",
+		bestsellers: "Best selling products",
+		channels: "Orders by channel",
+		target: "Monthly target",
 		products: "Recently edited products",
 		activity: "Activity",
 		carts: "Abandoned carts",
@@ -104,6 +121,9 @@ export const TEXT = {
 		days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
 		day: "Day",
 		amount: "Sales in euro",
+		sold: "Sold",
+		channelNames: ["Web shop", "App", "In store"],
+		reached: "reached",
 		product: "Product",
 		updated: "Updated",
 		/** @param {number} days */
@@ -120,7 +140,6 @@ export const TEXT = {
 		edit: "Dashboard aanpassen",
 		save: "Opslaan",
 		cancel: "Annuleren",
-		reset: "Herstellen",
 		undo: "Ongedaan maken",
 		compact: "Gaten sluiten",
 		add: "Widget toevoegen",
@@ -130,9 +149,12 @@ export const TEXT = {
 		hint: "Sleep een widget, of focus hem en gebruik de pijltjestoetsen. Op een touchscreen sleep je vanaf elke plek op de widget. Enter slaat op en Escape annuleert, behalve als een widget de toets afhandelt.",
 		customers: "Nieuwe klanten",
 		checklist: "Checklist",
-		launchpad: "Snelstart",
+		actions: "Snelle acties",
 		aov: "Gemiddelde bestelwaarde",
 		sales: "Verkoop deze week",
+		bestsellers: "Best verkochte producten",
+		channels: "Bestellingen per kanaal",
+		target: "Maanddoel",
 		products: "Recent bewerkte producten",
 		activity: "Activiteit",
 		carts: "Verlaten winkelwagens",
@@ -152,6 +174,9 @@ export const TEXT = {
 		days: ["ma", "di", "wo", "do", "vr", "za", "zo"],
 		day: "Dag",
 		amount: "Verkoop in euro",
+		sold: "Verkocht",
+		channelNames: ["Webshop", "App", "In de winkel"],
+		reached: "behaald",
 		product: "Product",
 		updated: "Bijgewerkt",
 		/** @param {number} days */
@@ -205,4 +230,25 @@ export function cardTitle(type, text) {
 	const title = text[type];
 
 	return typeof title === "string" ? title : type;
+}
+
+/**
+ * Returns the start and end, in percent, of each donut slice.
+ * @param {number[]} values
+ * @returns {Array<[number, number]>}
+ */
+export function slices(values) {
+	const total = values.reduce((sum, value) => sum + value, 0);
+	/** @type {Array<[number, number]>} */
+	const result = [];
+	let from = 0;
+
+	values.forEach((value) => {
+		const to = from + (value / total) * 100;
+
+		result.push([from, to]);
+		from = to;
+	});
+
+	return result;
 }

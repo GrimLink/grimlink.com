@@ -1,4 +1,4 @@
-import { CARD_TYPES, cardTitle, DATA } from "./content.js";
+import { CARD_TYPES, cardTitle, DATA, slices } from "./content.js";
 import { mountDashboard } from "./dashboard.js";
 
 /**
@@ -70,8 +70,8 @@ function body(card, text) {
 					<input id="${card.id}-task" name="task" placeholder="${text.newTask}" required>
 					<button type="submit">${text.addTask}</button>
 				</form>`;
-		case "launchpad":
-			return `<ul role="list" class="launchpad">
+		case "actions":
+			return `<ul role="list" class="quick-actions">
 				<li><a href="#new-product">${PACKAGE_ICON} ${text.newProduct}</a></li>
 				<li><a href="#new-page">${PAGE_ICON} ${text.newPage}</a></li>
 			</ul>`;
@@ -87,7 +87,7 @@ function body(card, text) {
 					.join("")}</select>
 				${aovValues(text)}`;
 		case "sales":
-			return `<table class="bar-chart" style="--max: ${DATA.salesMax}">
+			return `<table class="bar-chart --vertical" style="--max: ${DATA.salesMax}">
 				<caption class="sr-only">${text.sales}</caption>
 				<thead class="sr-only"><tr><th scope="col">${text.day}</th><th scope="col">${text.amount}</th></tr></thead>
 				<tbody class="flex gap text-center" style="--size-y: 9rem">${DATA.sales
@@ -97,6 +97,35 @@ function body(card, text) {
 					)
 					.join("")}</tbody>
 			</table>`;
+		case "bestsellers":
+			return `<table class="bar-chart w-full" style="--max: ${DATA.bestsellersMax}">
+				<caption class="sr-only">${text.bestsellers}</caption>
+				<thead class="sr-only"><tr class="grid"><th scope="col">${text.product}</th><th scope="col">${text.sold}</th></tr></thead>
+				<tbody>${DATA.bestsellers
+					.map(
+						(product) =>
+							`<tr class="grid"><th scope="row">${product.name}</th><td class="flex gap-sm" style="--value: ${product.sold}">${product.sold}</td></tr>`,
+					)
+					.join("")}</tbody>
+			</table>`;
+		case "channels":
+			return `<figure class="donut-chart"><ul class="relative grid">${slices(
+				DATA.channels,
+			)
+				.map(
+					([from, to], index) =>
+						`<li style="--from: ${from}; --to: ${to}">${text.channelNames[index]} <data class="font-bold" value="${DATA.channels[index]}">${DATA.channels[index]}%</data></li>`,
+				)
+				.join("")}</ul></figure>`;
+		case "target":
+			return `<div class="grid" style="place-items: center">
+				<label class="gauge inline-grid align-center gap-sm">
+					<span class="sr-only">${text.target}</span>
+					<meter min="0" max="100" low="40" high="70" optimum="100" value="${DATA.target}">${DATA.target}%</meter>
+					<span class="lead" aria-hidden="true">${DATA.target}%</span>
+				</label>
+				<p style="margin: 0">${text.reached}</p>
+			</div>`;
 		case "products":
 			return `<table class="w-full">
 				<thead><tr><th scope="col">${text.product}</th><th scope="col">${text.updated}</th></tr></thead>
