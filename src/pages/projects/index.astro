@@ -1,6 +1,6 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
-import { Terminal } from "@lucide/astro";
+import { LayoutDashboard, Terminal } from "@lucide/astro";
 import Card from "@fylgja/Card.astro";
 import FylgjaIcon from "@/components/icons/Fylgja.astro";
 import ProjectList from "@/components/ProjectList.astro";
@@ -30,7 +30,7 @@ const pageDescription =
 	<h1>{pageTitle}</h1>
 	<p>{pageDescription}</p>
 
-	<ul role="list" class="featured grid-cols gap" style="--md_grid-cols: 2">
+	<ul role="list" class="featured grid-cols gap" style="--md_grid-cols: 3">
 		<Card tag="li" class="flex gap">
 			<span class="icon">
 				<FylgjaIcon size={32} aria-hidden="true" />
@@ -65,6 +65,22 @@ const pageDescription =
 				<p>
 					A CLI built on top of bin/magento with shortcuts and helpers for everyday
 					Magento 2 and Mage-OS development.
+				</p>
+			</div>
+		</Card>
+		<Card tag="li" class="flex gap">
+			<span class="icon">
+				<LayoutDashboard size={32} aria-hidden="true" />
+			</span>
+			<div class="flow-none flex-col gap-sm">
+				<h2 class="lead">
+					<a href="/grid-board/" class="stretched-link hover-underline">
+						Grid Board
+					</a>
+				</h2>
+				<p>
+					An accessible, framework free custom element for draggable and resizable
+					dashboard grids.
 				</p>
 			</div>
 		</Card>

@@ -78,6 +78,13 @@
 			"url": "https://github.com/GrimLink/woher",
 			"demo": "https://grimlink.github.io/woher/",
 			"status": "active"
+		},
+		{
+			"name": "grid-board",
+			"description": "An accessible, framework free custom element for draggable and resizable dashboard grids.",
+			"url": "https://github.com/GrimLink/grid-board",
+			"demo": "/grid-board/#demo",
+			"status": "active"
 		}
 	],
 	"fylgja": [
