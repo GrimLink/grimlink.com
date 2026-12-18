@@ -12,7 +12,8 @@ function icon(paths, size = 18) {
 }
 
 const TRASH_ICON = icon(
-	'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+	'<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+	16,
 );
 const CHECK_ICON = icon(
 	'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
@@ -23,42 +24,14 @@ const CHECK_ICON = icon(
  * @type {Array<[string, "moveLeft"|"moveUp"|"moveDown"|"moveRight"|"narrower"|"wider"|"shorter"|"taller", string]>}
  */
 const GRID_ACTIONS = [
-	["left", "moveLeft", icon('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', 16)],
-	["up", "moveUp", icon('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', 16)],
-	["down", "moveDown", icon('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', 16)],
-	["right", "moveRight", icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 16)],
-	[
-		"narrower",
-		"narrower",
-		icon(
-			'<path d="M2 12h6"/><path d="M22 12h-6"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 9-3 3 3 3"/><path d="m5 15 3-3-3-3"/>',
-			16,
-		),
-	],
-	[
-		"wider",
-		"wider",
-		icon(
-			'<path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/>',
-			16,
-		),
-	],
-	[
-		"shorter",
-		"shorter",
-		icon(
-			'<path d="M12 22v-6"/><path d="M12 8V2"/><path d="M4 12H2"/><path d="M10 12H8"/><path d="M16 12h-2"/><path d="M22 12h-2"/><path d="m15 19-3-3-3 3"/><path d="m15 5-3 3-3-3"/>',
-			16,
-		),
-	],
-	[
-		"taller",
-		"taller",
-		icon(
-			'<path d="M12 22v-6"/><path d="M12 8V2"/><path d="M4 12H2"/><path d="M10 12H8"/><path d="M16 12h-2"/><path d="M22 12h-2"/><path d="m15 19-3 3-3-3"/><path d="m15 5-3-3-3 3"/>',
-			16,
-		),
-	],
+	["left", "moveLeft", icon('<path d="m15 18-6-6 6-6"/>', 16)],
+	["up", "moveUp", icon('<path d="m18 15-6-6-6 6"/>', 16)],
+	["down", "moveDown", icon('<path d="m6 9 6 6 6-6"/>', 16)],
+	["right", "moveRight", icon('<path d="m9 18 6-6-6-6"/>', 16)],
+	["narrower", "narrower", icon('<path d="M12 2v20M21 8l-4 4 4 4M3 8l4 4-4 4"/>', 16)],
+	["wider", "wider", icon('<path d="M12 2v20M17 8l4 4-4 4M7 8l-4 4 4 4"/>', 16)],
+	["shorter", "shorter", icon('<path d="m16 21-4-4-4 4M16 3l-4 4-4-4M22 12H2"/>', 16)],
+	["taller", "taller", icon('<path d="M22 12H2M8 17l4 4 4-4M8 7l4-4 4 4"/>', 16)],
 ];
 const AOV_PERIOD = "year";
 const ARROW_ICON = icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 16);
@@ -222,11 +195,10 @@ mountDashboard({
 			<div class="card-content">${body(card, text)}</div>
 			${footer(card.type, text)}
 			<div class="edit-overlay" data-grid-drag>
-				<button type="button" class="remove" aria-label="${text.remove} ${title}" data-remove data-grid-keep>${TRASH_ICON}</button>
 				<div class="grid-actions" role="toolbar" aria-label="${text.arrange}" focusgroup="toolbar">${GRID_ACTIONS.map(
 					([action, label, svg]) =>
 						`<button type="button" data-grid-action="${action}" aria-label="${text[label]}">${svg}</button>`,
-				).join("")}</div>
+				).join("")}<button type="button" class="remove" aria-label="${text.remove} ${title}" data-remove data-grid-keep>${TRASH_ICON}</button></div>
 			</div>`;
 
 		return el;
