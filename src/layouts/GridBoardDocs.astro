@@ -1,6 +1,6 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
-import { getGridBoardDocs, docHref } from "@/components/GridBoardDocs/nav";
+import Sidebar from "@/components/GridBoardDocs/Sidebar.astro";
 
 interface Props {
 	title: string;
@@ -10,8 +10,6 @@ interface Props {
 }
 
 const { title, metaTitle = `${title} | Grid Board docs`, description, breadcrumbs } = Astro.props;
-const docs = await getGridBoardDocs();
-const current = Astro.url.pathname;
 ---
 
 <PageLayout
@@ -28,34 +26,11 @@ const current = Astro.url.pathname;
 	style="--my: var(--size-12) 0"
 >
 	<div class="docs-layout">
-		<nav aria-label="Grid Board docs">
-			<ul role="list">
-				<li>
-					<a href="/grid-board/">
-						<span aria-hidden="true">←</span> Back to grid-board
-					</a>
-				</li>
-				<li>
-					<a
-						href="/grid-board/docs/"
-						aria-current={current === "/grid-board/docs/" ? "page" : undefined}
-					>
-						Overview
-					</a>
-				</li>
-				{docs.map((doc) => (
-					<li>
-						<a href={docHref(doc)} aria-current={current === docHref(doc) ? "page" : undefined}>
-							{doc.data.title}
-						</a>
-					</li>
-				))}
-			</ul>
-		</nav>
 		<article>
 			<h1>{title}</h1>
 			<slot />
 		</article>
+		<Sidebar />
 	</div>
 </PageLayout>
 
@@ -69,32 +44,6 @@ const current = Astro.url.pathname;
 			grid-template-columns: 24ch minmax(0, 1fr);
 			gap: var(--size-12);
 		}
-	}
-
-	nav {
-		align-self: start;
-		color: var(--color-muted);
-
-		@media (width >= 96ch) {
-			position: sticky;
-			top: var(--size-6);
-		}
-	}
-
-	ul {
-		display: grid;
-		gap: var(--size-2);
-		margin: 0;
-		padding: 0;
-	}
-
-	:any-link:not(:hover) {
-		text-decoration: none;
-	}
-
-	[aria-current="page"] {
-		color: var(--root-fg);
-		font-weight: bold;
 	}
 
 	article {

@@ -1,0 +1,126 @@
+---
+import { Menu, X } from "@lucide/astro";
+import { getGridBoardDocs, docHref } from "./nav";
+
+const docs = await getGridBoardDocs();
+const current = Astro.url.pathname;
+---
+
+<button commandfor="grid-board-docs-menu" command="show-modal" class="btn docs-menu-btn">
+	<Menu size={18} aria-hidden="true" />
+	<span>Docs menu</span>
+</button>
+
+<dialog id="grid-board-docs-menu" closedby="any" class="offcanvas open:flex flex-col">
+	<div class="dialog-header text-end">
+		<button
+			commandfor="grid-board-docs-menu"
+			command="close"
+			aria-label="Close docs menu"
+			class="close-btn"
+		>
+			<X aria-hidden="true" />
+		</button>
+	</div>
+	<nav aria-label="Grid Board docs" class="scroll-y scroll-mask w-full">
+		<ul role="list">
+			<li>
+				<a href="/grid-board/">
+					<span aria-hidden="true">←</span> Back to Grid Board
+				</a>
+			</li>
+			<li>
+				<a
+					href="/grid-board/docs/"
+					aria-current={current === "/grid-board/docs/" ? "page" : undefined}
+				>
+					Overview
+				</a>
+			</li>
+			{docs.map((doc) => (
+				<li>
+					<a href={docHref(doc)} aria-current={current === docHref(doc) ? "page" : undefined}>
+						{doc.data.title}
+					</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+</dialog>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>("#grid-board-docs-menu");
+	const wide = window.matchMedia("(width >= 96ch)");
+
+	// With display: contents an open modal keeps the page inert and has no visible close button
+	wide.addEventListener("change", (e) => {
+		if (e.matches) dialog?.close();
+	});
+
+	window.addEventListener("pageshow", (e) => {
+		if (e.persisted) dialog?.close();
+	});
+</script>
+
+<style>
+	.docs-menu-btn {
+		order: -1;
+		justify-self: start;
+	}
+
+	.close-btn {
+		padding: var(--size-2);
+		background: none;
+		border: none;
+		color: inherit;
+	}
+
+	dialog {
+		--tx: -100%;
+		--mx: 0 auto;
+		padding: var(--size-4) var(--size-6) var(--size-8);
+		border-radius: 0 1rem 1rem 0;
+	}
+
+	nav {
+		flex-grow: 1;
+		align-self: start;
+		color: var(--color-muted);
+	}
+
+	/* The dialog falls away, so the nav becomes a column of the layout grid */
+	@media (width >= 96ch) {
+		.docs-menu-btn,
+		.dialog-header {
+			display: none;
+		}
+
+		dialog {
+			display: contents;
+		}
+
+		nav {
+			grid-column: 1;
+			grid-row: 1;
+			position: sticky;
+			top: var(--size-6);
+			max-block-size: calc(94svh - var(--size-16));
+		}
+	}
+
+	ul {
+		display: grid;
+		gap: var(--size-2);
+		margin: 0;
+		padding: 0;
+	}
+
+	:any-link:not(:hover) {
+		text-decoration: none;
+	}
+
+	[aria-current="page"] {
+		color: var(--root-fg);
+		font-weight: bold;
+	}
+</style>
