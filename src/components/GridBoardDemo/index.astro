@@ -1,6 +1,37 @@
 ---
-import { LayoutDashboard, Plus, Undo2, X } from "@lucide/astro";
+import {
+	Activity,
+	ChartBar,
+	ChartColumn,
+	ChartPie,
+	Euro,
+	Gauge,
+	LayoutDashboard,
+	ListChecks,
+	Package,
+	Plus,
+	ShoppingCart,
+	Undo2,
+	Users,
+	X,
+	Zap,
+} from "@lucide/astro";
+import { CARD_TYPES, cardTitle, TEXT } from "./content.js";
 import "./demo.css";
+
+const icons = {
+	customers: Users,
+	checklist: ListChecks,
+	actions: Zap,
+	aov: Euro,
+	sales: ChartColumn,
+	bestsellers: ChartBar,
+	channels: ChartPie,
+	target: Gauge,
+	products: Package,
+	activity: Activity,
+	carts: ShoppingCart,
+};
 ---
 
 <div class="grid-board-demo">
@@ -32,20 +63,33 @@ import "./demo.css";
 			</span>
 		</div>
 	</div>
-	<dialog
-		id="grid-board-add"
-		closedby="any"
-		class="offcanvas open:flex flex-col"
-		aria-labelledby="grid-board-add-title"
-	>
-		<div class="flex align gap">
-			<h2 id="grid-board-add-title" data-text="add">Add widget</h2>
+	<dialog id="grid-board-add" closedby="any" class="offcanvas" aria-labelledby="grid-board-add-title">
+		<div class="offcanvas-header text-end">
+			<h2 id="grid-board-add-title" class="sr-only" data-text="add">Add widget</h2>
 			<button type="button" commandfor="grid-board-add" command="close">
-				<X size={20} aria-hidden="true" />
+				<X size={24} aria-hidden="true" />
 				<span class="sr-only" data-text="close">Close</span>
 			</button>
 		</div>
-		<ul role="list" class="scroll-y scroll-mask" data-add-menu style="--btn-stroke: transparent"></ul>
+		<ul role="list">
+			{Object.keys(CARD_TYPES).map((type) => {
+				const Icon = icons[type as keyof typeof icons];
+				return (
+					<li>
+						<button
+							type="button"
+							class="w-full align"
+							style="--align: start"
+							data-action="add"
+							data-card-type={type}
+						>
+							{Icon && <Icon size={18} aria-hidden="true" />}
+							<span data-text={type}>{cardTitle(type, TEXT.en)}</span>
+						</button>
+					</li>
+				);
+			})}
+		</ul>
 	</dialog>
 	<grid-board columns="4" max-row="60" stack-below="48rem"></grid-board>
 	<div class="toast-region grid gap-sm" role="status" data-toast-region></div>

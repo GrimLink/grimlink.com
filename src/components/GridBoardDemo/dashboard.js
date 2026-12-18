@@ -62,14 +62,12 @@ function focusFirst(root, selector) {
  * @param {string} options.storageKey
  * @param {(card: Card, text: Text) => HTMLElement} options.renderCard
  * @param {(message: string) => HTMLElement} options.renderToast
- * @param {string} options.menuItemClass Classes for the buttons in the add widget panel.
  * @returns {void}
  */
 export function mountDashboard({
 	storageKey,
 	renderCard,
 	renderToast,
-	menuItemClass,
 }) {
 	/** @type {GridBoard|null} */
 	const grid = document.querySelector("grid-board");
@@ -81,21 +79,6 @@ export function mountDashboard({
 	const board = grid;
 	/** @type {HTMLElement|null} */
 	const toasts = document.querySelector("[data-toast-region]");
-	/** @type {HTMLElement|null} */
-	const menu = document.querySelector("[data-add-menu]");
-
-	Object.keys(CARD_TYPES).forEach((type) => {
-		const item = document.createElement("li");
-		const button = document.createElement("button");
-
-		button.type = "button";
-		button.className = menuItemClass;
-		button.setAttribute("data-action", "add");
-		button.setAttribute("data-card-type", type);
-		button.setAttribute("data-text", type);
-		item.append(button);
-		menu?.append(item);
-	});
 	/** @type {HTMLSelectElement|null} */
 	const langSelect = document.querySelector("[data-lang]");
 	/** @type {NodeListOf<HTMLElement>} */

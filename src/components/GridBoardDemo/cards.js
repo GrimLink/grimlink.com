@@ -168,7 +168,6 @@ function footer(type, text) {
 
 mountDashboard({
 	storageKey: "grid-board-demo",
-	menuItemClass: "w-full align",
 	renderCard(card, text) {
 		const el = document.createElement("article");
 		const titleId = `${card.id}-title`;

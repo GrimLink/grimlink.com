@@ -12,25 +12,21 @@
 	}
 
 	.offcanvas {
-		gap: var(--size-4);
+		padding: 0;
 
-		> div {
-			justify-content: space-between;
+		ul {
+			margin: 0;
+			padding: 0;
 		}
 
-		h2 {
-			margin: 0;
-			font-size: var(--font-size-4);
+		ul button {
+			--btn-radius: 0;
+			--btn-stroke: transparent;
 		}
 	}
 
-	[data-add-menu] {
-		margin: 0;
-		padding: 0;
-
-		button {
-			--align: center start;
-		}
+	.offcanvas-header {
+		padding: 0.5rem;
 	}
 
 	.toast-region {
