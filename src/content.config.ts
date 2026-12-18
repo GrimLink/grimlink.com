@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { mageDocsLoader } from "@/loaders/mage-docs";
+import { gridBoardDocsLoader } from "@/loaders/grid-board-docs";
 
 const blog = defineCollection({
 	loader: glob({ base: "./src/content/blog", pattern: "**/*.md" }),
@@ -36,4 +37,13 @@ const mageDocs = defineCollection({
 	}),
 });
 
-export const collections = { blog, mageDocs };
+const gridBoardDocs = defineCollection({
+	loader: gridBoardDocsLoader(),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		path: z.string().describe("Path of the doc in the grid-board repository"),
+	}),
+});
+
+export const collections = { blog, mageDocs, gridBoardDocs };

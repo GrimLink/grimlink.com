@@ -1,0 +1,48 @@
+---
+import GridBoardDocs from "@/layouts/GridBoardDocs.astro";
+import Card from "@fylgja/Card.astro";
+import { getGridBoardDocs, docHref } from "@/components/GridBoardDocs/nav";
+
+const docs = await getGridBoardDocs();
+---
+
+<GridBoardDocs
+	title="Grid Board docs"
+	metaTitle="Grid Board docs"
+	description="Keyboard and pointer use, attributes, methods, events, labels and styling of Grid Board, the accessible dashboard grid custom element."
+	breadcrumbs={[]}
+>
+	<p>
+		Everything Grid Board can do. New to it? Start with the <a href="/grid-board/#install">install</a>,
+		or try the <a href="/grid-board/#demo">live demo</a> first.
+	</p>
+	<ul role="list" class="auto-grid gap" style="--max-col-size: 28ch">
+		{docs.map((doc) => (
+			<Card tag="li" class="flow">
+				<h2>
+					<a href={docHref(doc)} class="stretched-link hover-underline">
+						{doc.data.title}
+					</a>
+				</h2>
+				<p class="line-clamp" style="--line-count: 2">
+					{doc.data.description}
+				</p>
+			</Card>
+		))}
+	</ul>
+</GridBoardDocs>
+
+<style>
+	ul {
+		margin-block-start: var(--size-8);
+	}
+
+	h2 {
+		margin: 0;
+		font-size: var(--font-size-4);
+	}
+
+	.card p {
+		color: var(--color-muted);
+	}
+</style>
