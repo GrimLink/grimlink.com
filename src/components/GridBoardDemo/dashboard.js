@@ -252,6 +252,13 @@ export function mountDashboard({
 				el.textContent = value;
 			}
 		});
+		document.querySelectorAll("[data-label]").forEach((el) => {
+			const value = text[el.getAttribute("data-label") ?? ""];
+
+			if (typeof value === "string") {
+				el.setAttribute("aria-label", value);
+			}
+		});
 		board.labels = { ...GRID_LABELS.en, ...GRID_LABELS[lang] };
 	}
 

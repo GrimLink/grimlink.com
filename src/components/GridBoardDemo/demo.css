@@ -26,6 +26,7 @@
 	}
 
 	.offcanvas-header {
+		--btn-stroke: transparent;
 		padding: 0.5rem;
 	}
 
