@@ -327,7 +327,7 @@ export function mountDashboard({
 		}
 	}
 
-	// A pointer drag or a pick up reports every step, record only the drop that ends it
+	// A pointer drag reports every step, record only the drop that ends it
 	board.addEventListener("grid:change", () => {
 		if (board.editing && !paused && !board.hasAttribute("data-grid-busy")) {
 			record();
@@ -408,8 +408,8 @@ export function mountDashboard({
 		}
 	});
 
-	// A host page shortcut, as many admin screens have. The grid stops every key
-	// it handles, so picking up with Enter or cancelling with Escape never lands here.
+	// A host page shortcut, as many admin screens have. The grid leaves Enter and
+	// Escape to the page, it only takes Escape to cancel a pointer drag.
 	window.addEventListener("keydown", (event) => {
 		if (
 			!board.editing ||

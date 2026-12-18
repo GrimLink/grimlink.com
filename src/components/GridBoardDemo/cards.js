@@ -18,6 +18,48 @@ const CHECK_ICON = icon(
 	'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
 	24,
 );
+/**
+ * The single click move and resize buttons, as `data-grid-action`, label key and icon.
+ * @type {Array<[string, "moveLeft"|"moveUp"|"moveDown"|"moveRight"|"narrower"|"wider"|"shorter"|"taller", string]>}
+ */
+const GRID_ACTIONS = [
+	["left", "moveLeft", icon('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', 16)],
+	["up", "moveUp", icon('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', 16)],
+	["down", "moveDown", icon('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', 16)],
+	["right", "moveRight", icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 16)],
+	[
+		"narrower",
+		"narrower",
+		icon(
+			'<path d="M2 12h6"/><path d="M22 12h-6"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 9-3 3 3 3"/><path d="m5 15 3-3-3-3"/>',
+			16,
+		),
+	],
+	[
+		"wider",
+		"wider",
+		icon(
+			'<path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/>',
+			16,
+		),
+	],
+	[
+		"shorter",
+		"shorter",
+		icon(
+			'<path d="M12 22v-6"/><path d="M12 8V2"/><path d="M4 12H2"/><path d="M10 12H8"/><path d="M16 12h-2"/><path d="M22 12h-2"/><path d="m15 19-3-3-3 3"/><path d="m15 5-3 3-3-3"/>',
+			16,
+		),
+	],
+	[
+		"taller",
+		"taller",
+		icon(
+			'<path d="M12 22v-6"/><path d="M12 8V2"/><path d="M4 12H2"/><path d="M10 12H8"/><path d="M16 12h-2"/><path d="M22 12h-2"/><path d="m15 19-3 3-3-3"/><path d="m15 5-3-3-3 3"/>',
+			16,
+		),
+	],
+];
 const AOV_PERIOD = "year";
 const ARROW_ICON = icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 16);
 const PACKAGE_ICON = icon(
@@ -181,6 +223,10 @@ mountDashboard({
 			${footer(card.type, text)}
 			<div class="edit-overlay" data-grid-drag>
 				<button type="button" class="remove" aria-label="${text.remove} ${title}" data-remove data-grid-keep>${TRASH_ICON}</button>
+				<div class="grid-actions" role="toolbar" aria-label="${text.arrange}" focusgroup="toolbar">${GRID_ACTIONS.map(
+					([action, label, svg]) =>
+						`<button type="button" data-grid-action="${action}" aria-label="${text[label]}">${svg}</button>`,
+				).join("")}</div>
 			</div>`;
 
 		return el;

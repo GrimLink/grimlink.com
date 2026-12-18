@@ -92,10 +92,34 @@
 		position: absolute;
 		inset: 0;
 		display: flex;
-		align-items: start;
-		justify-content: end;
+		flex-direction: column;
+		align-items: end;
+		justify-content: space-between;
 		padding: var(--size-3);
 		border-radius: inherit;
+	}
+
+	.grid-actions {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.125rem;
+		align-self: start;
+		padding: 0.125rem;
+		background: var(--root-bg);
+		border: 1px solid color-mix(in oklab, var(--root-fg) 25%, transparent);
+		border-radius: 1rem;
+
+		button {
+			--btn-px: var(--size-1);
+			--btn-py: var(--size-1);
+			--btn-stroke: transparent;
+		}
+
+		[aria-disabled="true"] {
+			cursor: not-allowed;
+			border-color: transparent;
+			opacity: 0.4;
+		}
 	}
 
 	grid-board:not([editing]) .edit-overlay {
@@ -114,21 +138,6 @@
 
 	[data-grid-handle="resize"] {
 		color: color-mix(in oklab, var(--root-fg) 60%, transparent);
-	}
-
-	grid-board > [data-grid-controls] {
-		gap: var(--size-1);
-		padding: var(--size-1);
-		background: var(--root-bg);
-		border: 1px solid color-mix(in oklab, var(--root-bg) 80%, var(--root-fg));
-		border-radius: 0.75rem;
-		box-shadow: var(--shadow-3);
-	}
-
-	grid-board > [data-grid-controls] button {
-		--btn-px: var(--size-1);
-		--btn-py: var(--size-1);
-		--btn-stroke: transparent;
 	}
 
 	.kpi-value {
