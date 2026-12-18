@@ -71,7 +71,7 @@
 	}
 
 	.card:where(:not(img, video, iframe, figure, picture, :has(.card-content))),
-	.card > .card-content:first-child {
+	.card > :is(.card-content, .card-header):first-child {
 		padding-block-start: calc(var(--card-padding, var(--card-py, 1.25rem)) + 12px);
 	}
 

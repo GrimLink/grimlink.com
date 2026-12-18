@@ -32,10 +32,10 @@
 	grid-board {
 		--grid-cell-height: 3.75rem;
 		--grid-gap: var(--size-4);
-		--grid-placeholder-bg: color-mix(in oklab, var(--brand) 12%, transparent);
-		--grid-placeholder-stroke: var(--brand);
+		--grid-placeholder-bg: color-mix(in oklab, var(--root-fg) 10%, transparent);
+		--grid-placeholder-stroke: color-mix(in oklab, var(--root-fg) 50%, transparent);
 		--grid-placeholder-radius: 1rem;
-		--grid-cell-stroke: var(--brand);
+		--grid-cell-stroke: var(--root-fg);
 		--grid-active-shadow: var(--shadow-4);
 	}
 
@@ -93,7 +93,7 @@
 	}
 
 	grid-board > :is(:hover, [data-grid-active]) .edit-overlay {
-		outline: 2px solid var(--brand);
+		outline: 2px solid color-mix(in oklab, var(--root-fg) 50%, transparent);
 	}
 
 	.remove {
@@ -103,7 +103,7 @@
 	}
 
 	[data-grid-handle="resize"] {
-		color: var(--brand);
+		color: color-mix(in oklab, var(--root-fg) 60%, transparent);
 	}
 
 	grid-board > [data-grid-controls] {
