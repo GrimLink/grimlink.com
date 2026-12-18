@@ -79,14 +79,15 @@
 		inset: 0 0 auto;
 		z-index: 1;
 		height: 12px;
+		/* Tiles taller than the box, a scaled card samples past the tile edge and drew a line there */
 		background-image:
 			radial-gradient(circle at 50% 0, var(--snow) 9px, transparent 9.5px),
 			radial-gradient(circle at 50% 0, var(--snow) 6px, transparent 6.5px),
-			linear-gradient(var(--snow), var(--snow));
+			linear-gradient(var(--snow) 4px, transparent 0);
 		background-size:
-			31px 12px,
-			19px 12px,
-			100% 4px;
+			31px 14px,
+			19px 14px,
+			100% 14px;
 		background-position:
 			0 0,
 			9px 0,
