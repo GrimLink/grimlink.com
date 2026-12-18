@@ -1,6 +1,38 @@
 ---
-import { LayoutDashboard, Plus } from "@lucide/astro";
+import {
+	Activity,
+	ChartBar,
+	ChartColumn,
+	ChartPie,
+	Euro,
+	Gauge,
+	LayoutDashboard,
+	ListChecks,
+	RotateCcw,
+	Package,
+	Plus,
+	ShoppingCart,
+	Undo2,
+	Users,
+	X,
+	Zap,
+} from "@lucide/astro";
+import { CARD_TYPES, cardTitle, TEXT } from "./content.js";
 import "./demo.css";
+
+const icons = {
+	customers: Users,
+	checklist: ListChecks,
+	actions: Zap,
+	aov: Euro,
+	sales: ChartColumn,
+	bestsellers: ChartBar,
+	channels: ChartPie,
+	target: Gauge,
+	products: Package,
+	activity: Activity,
+	carts: ShoppingCart,
+};
 ---
 
 <div class="grid-board-demo">
@@ -13,31 +45,57 @@ import "./demo.css";
 			</select>
 		</div>
 		<div class="flex-wrap align gap-sm" role="toolbar" aria-label="Dashboard">
+			<button type="button" data-action="reset" data-view-only disabled>
+				<RotateCcw size={20} aria-hidden="true" />
+				<span data-text="reset">Reset dashboard</span>
+			</button>
 			<button type="button" data-action="edit" data-view-only>
 				<LayoutDashboard size={20} aria-hidden="true" />
-				<span data-text="edit">Edit layout</span>
+				<span data-text="edit">Customize dashboard</span>
 			</button>
 			<span class="flex-wrap align gap-sm" data-edit-only hidden>
-				<button type="button" popovertarget="grid-board-add-menu">
+				<button type="button" commandfor="grid-board-add" command="show-modal">
 					<Plus size={20} aria-hidden="true" />
-					<span data-text="add">Add card</span>
+					<span data-text="add">Add widget</span>
 				</button>
-				<menu
-					id="grid-board-add-menu"
-					popover
-					role="list"
-					data-add-menu
-					style="--btn-stroke: transparent; --popover-padding: 0.25rem; --popover-offset: 0.25rem 0; --size-x: 14rem;"
-				></menu>
+				<button type="button" data-action="undo" disabled>
+					<Undo2 size={20} aria-hidden="true" />
+					<span data-text="undo">Undo</span>
+				</button>
 				<button type="button" data-action="compact" data-text="compact">Close gaps</button>
-				<button type="button" data-action="reset" data-text="reset">Reset</button>
 				<button type="button" data-action="cancel" data-text="cancel">Cancel</button>
 				<button type="button" class="--primary" data-action="save" data-text="save">Save</button>
 			</span>
 		</div>
 	</div>
-	<p class="hint" data-edit-only hidden data-text="hint"></p>
-	<grid-board columns="12" stack-below="48rem"></grid-board>
+	<dialog id="grid-board-add" closedby="any" class="offcanvas" aria-labelledby="grid-board-add-title">
+		<div class="offcanvas-header text-end">
+			<h2 id="grid-board-add-title" class="sr-only" data-text="add">Add widget</h2>
+			<button type="button" commandfor="grid-board-add" command="close" aria-label="Close" data-label="close">
+				<X size={24} aria-hidden="true" />
+			</button>
+		</div>
+		<ul role="list">
+			{Object.keys(CARD_TYPES).map((type) => {
+				const Icon = icons[type as keyof typeof icons];
+				return (
+					<li>
+						<button
+							type="button"
+							class="w-full align"
+							style="--align: start"
+							data-action="add"
+							data-card-type={type}
+						>
+							{Icon && <Icon size={18} aria-hidden="true" />}
+							<span data-text={type}>{cardTitle(type, TEXT.en)}</span>
+						</button>
+					</li>
+				);
+			})}
+		</ul>
+	</dialog>
+	<grid-board columns="4" max-row="60" stack-below="48rem"></grid-board>
 	<div class="toast-region grid gap-sm" role="status" data-toast-region></div>
 </div>
 

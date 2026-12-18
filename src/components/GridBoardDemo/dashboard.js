@@ -5,6 +5,14 @@ import { CARD_TYPES, DEFAULT_CARDS, GRID_LABELS, TEXT } from "./content.js";
  * @typedef {import("./content.js").Card} Card
  * @typedef {typeof TEXT.en} Text
  * @typedef {import("@grimlink/grid-board").GridBoard} GridBoard
+ * @typedef {ReturnType<GridBoard["serialize"]>} Layout
+ */
+
+/**
+ * @typedef {object} Step
+ * @property {Layout} layout The layout before the change.
+ * @property {HTMLElement} [removed] An item the change removed, put back on undo.
+ * @property {HTMLElement} [added] An item the change added, taken out on undo.
  */
 
 /**
@@ -48,20 +56,18 @@ function focusFirst(root, selector) {
 }
 
 /**
- * Wires up the demo dashboard: edit, save, cancel, add, remove, reset,
+ * Wires up the demo dashboard: edit, save, cancel, undo, add, remove,
  * persistence and the language switch. Each demo only provides the card markup.
  * @param {object} options
  * @param {string} options.storageKey
  * @param {(card: Card, text: Text) => HTMLElement} options.renderCard
  * @param {(message: string) => HTMLElement} options.renderToast
- * @param {string} options.menuItemClass Classes for the buttons in the add card menu.
  * @returns {void}
  */
 export function mountDashboard({
 	storageKey,
 	renderCard,
 	renderToast,
-	menuItemClass,
 }) {
 	/** @type {GridBoard|null} */
 	const grid = document.querySelector("grid-board");
@@ -73,38 +79,26 @@ export function mountDashboard({
 	const board = grid;
 	/** @type {HTMLElement|null} */
 	const toasts = document.querySelector("[data-toast-region]");
-	/** @type {HTMLElement|null} */
-	const menu = document.querySelector("[data-add-menu]");
-
-	Object.keys(CARD_TYPES).forEach((type) => {
-		const item = document.createElement("li");
-		const button = document.createElement("button");
-
-		button.type = "button";
-		button.className = menuItemClass;
-		button.setAttribute("data-action", "add");
-		button.setAttribute("data-card-type", type);
-		button.setAttribute("data-text", type);
-
-		if (menu) {
-			button.setAttribute("popovertarget", menu.id);
-			button.setAttribute("popovertargetaction", "hide");
-		}
-
-		item.append(button);
-		menu?.append(item);
-	});
 	/** @type {HTMLSelectElement|null} */
 	const langSelect = document.querySelector("[data-lang]");
 	/** @type {NodeListOf<HTMLElement>} */
 	const viewOnly = document.querySelectorAll("[data-view-only]");
 	/** @type {NodeListOf<HTMLElement>} */
 	const editOnly = document.querySelectorAll("[data-edit-only]");
+	/** @type {HTMLButtonElement|null} */
+	const undoButton = document.querySelector('[data-action="undo"]');
+	/** @type {HTMLButtonElement|null} */
+	const resetButton = document.querySelector('[data-action="reset"]');
 	const saved = readStorage(`${storageKey}:lang`);
 	/** @type {"en"|"nl"} */
 	let lang = saved === "nl" ? "nl" : "en";
 	/** @type {Card[]|null} */
 	let snapshot = null;
+	/** @type {Step[]} */
+	const history = [];
+	/** @type {Layout} */
+	let last = [];
+	let paused = false;
 
 	/**
 	 * Returns the cards with their current layout, in reading order.
@@ -145,11 +139,6 @@ export function mountDashboard({
 				el.setAttribute(name, String(value));
 			}
 		});
-		el.querySelectorAll("[data-remove]").forEach((button) => {
-			if (button instanceof HTMLElement) {
-				button.hidden = !board.editing;
-			}
-		});
 
 		return el;
 	}
@@ -159,9 +148,94 @@ export function mountDashboard({
 	 * @returns {void}
 	 */
 	function render(cards) {
+		// The grid adopts the new children in a mutation observer, so the changes it reports come in after this call
+		paused = true;
 		board.replaceChildren(
 			...cards.filter((card) => CARD_TYPES[card.type]).map(build),
 		);
+		setTimeout(() => {
+			paused = false;
+			clearHistory();
+		});
+	}
+
+	/**
+	 * Forgets every undo step and takes the current layout as the starting point.
+	 * @returns {void}
+	 */
+	function clearHistory() {
+		history.length = 0;
+		last = board.serialize();
+		updateEditRows();
+	}
+
+	/**
+	 * Records the layout before a change as an undo step.
+	 * @param {Omit<Step, "layout">} [step]
+	 * @returns {void}
+	 */
+	function record(step = {}) {
+		const layout = board.serialize();
+
+		if (
+			step.removed ||
+			step.added ||
+			JSON.stringify(layout) !== JSON.stringify(last)
+		) {
+			history.push({ ...step, layout: last });
+			last = layout;
+		}
+
+		updateEditRows();
+	}
+
+	/**
+	 * Runs a layout change that is recorded by hand, so `grid:change` does not record it too.
+	 * @param {() => void} change
+	 * @returns {void}
+	 */
+	function quietly(change) {
+		paused = true;
+		change();
+		paused = false;
+	}
+
+	function undo() {
+		const step = history.pop();
+
+		if (!step) {
+			return;
+		}
+
+		quietly(() => {
+			if (step.removed) {
+				board.addItem(step.removed);
+			}
+
+			if (step.added) {
+				board.removeItem(step.added);
+			}
+
+			board.load(step.layout);
+		});
+		last = board.serialize();
+		updateEditRows();
+	}
+
+	/**
+	 * Keeps an empty row below the items while editing, so there is always room to drop one there.
+	 * @returns {void}
+	 */
+	function updateEditRows() {
+		if (undoButton) {
+			undoButton.disabled = !history.length;
+		}
+
+		if (board.editing) {
+			board.setAttribute("min-row", String(board.engine.getRows() + 1));
+		} else {
+			board.removeAttribute("min-row");
+		}
 	}
 
 	/**
@@ -180,6 +254,13 @@ export function mountDashboard({
 				el.textContent = value;
 			}
 		});
+		document.querySelectorAll("[data-label]").forEach((el) => {
+			const value = text[el.getAttribute("data-label") ?? ""];
+
+			if (typeof value === "string") {
+				el.setAttribute("aria-label", value);
+			}
+		});
 		board.labels = { ...GRID_LABELS.en, ...GRID_LABELS[lang] };
 	}
 
@@ -191,9 +272,7 @@ export function mountDashboard({
 		board.editing = editing;
 		for (const el of viewOnly) el.hidden = editing;
 		for (const el of editOnly) el.hidden = !editing;
-		for (const el of board.querySelectorAll("[data-remove]")) {
-			if (el instanceof HTMLElement) el.hidden = !editing;
-		}
+		clearHistory();
 	}
 
 	function startEditing() {
@@ -218,7 +297,25 @@ export function mountDashboard({
 		writeStorage(storageKey, collect());
 		snapshot = null;
 		setEditing(false);
+		updateReset();
 		notify(TEXT[lang].saved);
+	}
+
+	function reset() {
+		writeStorage(storageKey, null);
+		render(DEFAULT_CARDS);
+		updateReset();
+		notify(TEXT[lang].resetDone);
+	}
+
+	/**
+	 * Only a saved layout can be reset, the default one already is.
+	 * @returns {void}
+	 */
+	function updateReset() {
+		if (resetButton) {
+			resetButton.disabled = !Array.isArray(readStorage(storageKey));
+		}
 	}
 
 	function cancel() {
@@ -230,11 +327,19 @@ export function mountDashboard({
 		}
 	}
 
+	// A pointer drag reports every step, record only the drop that ends it
+	board.addEventListener("grid:change", () => {
+		if (board.editing && !paused && !board.hasAttribute("data-grid-busy")) {
+			record();
+		}
+	});
+
 	const stored = readStorage(storageKey);
 
 	render(Array.isArray(stored) ? stored : DEFAULT_CARDS);
 	applyText();
 	setEditing(false);
+	updateReset();
 
 	if (langSelect) {
 		langSelect.value = lang;
@@ -258,7 +363,8 @@ export function mountDashboard({
 			const item = remove.closest("[data-grid-item]");
 
 			if (item instanceof HTMLElement) {
-				board.removeItem(item);
+				quietly(() => board.removeItem(item));
+				record({ removed: item });
 				focusFirst(document, '[data-action="add"]');
 			}
 
@@ -275,31 +381,40 @@ export function mountDashboard({
 			case "cancel":
 				cancel();
 				break;
-			case "compact":
-				board.compact();
-				break;
 			case "reset":
-				writeStorage(storageKey, null);
-				render(DEFAULT_CARDS);
+				reset();
+				break;
+			case "undo":
+				undo();
+				break;
+			case "compact":
+				quietly(() => board.compact());
+				record();
 				break;
 			case "add": {
-				const type = action?.getAttribute("data-card-type") ?? "notes";
+				const type = action?.getAttribute("data-card-type") ?? "checklist";
 				const el = build({
 					id: `${type}-${Date.now().toString(36)}`,
 					type,
 				});
 
-				board.addItem(el);
+				// Closing the panel first, as it hands focus back to its opener
+				action?.closest("dialog")?.close();
+				quietly(() => board.addItem(el));
+				record({ added: el });
 				el.focus();
 				break;
 			}
 		}
 	});
 
-	// A host page shortcut, as many admin screens have. The grid stops every key
-	// it handles, so picking up with Enter or cancelling with Escape never lands here.
+	// A host page shortcut, as many admin screens have. The grid leaves Enter and
+	// Escape to the page, it only takes Escape to cancel a pointer drag.
 	window.addEventListener("keydown", (event) => {
-		if (!board.editing) {
+		if (
+			!board.editing ||
+			(event.target instanceof Element && event.target.closest("dialog"))
+		) {
 			return;
 		}
 

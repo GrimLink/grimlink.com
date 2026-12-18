@@ -11,13 +11,23 @@
 		display: none;
 	}
 
-	[data-add-menu] button {
-		--align: center start;
+	.offcanvas {
+		padding: 0;
+
+		ul {
+			margin: 0;
+			padding: 0;
+		}
+
+		ul button {
+			--btn-radius: 0;
+			--btn-stroke: transparent;
+		}
 	}
 
-	.hint {
-		margin-block: 0 var(--size-4);
-		color: color-mix(in oklab, currentColor 70%, transparent);
+	.offcanvas-header {
+		--btn-stroke: transparent;
+		padding: 0.5rem;
 	}
 
 	.toast-region {
@@ -30,16 +40,17 @@
 	}
 
 	grid-board {
-		--grid-cell-height: 5.5rem;
+		--grid-cell-height: 3.75rem;
 		--grid-gap: var(--size-4);
-		--grid-placeholder-bg: color-mix(in oklab, var(--brand) 12%, transparent);
-		--grid-placeholder-stroke: var(--brand);
+		--grid-placeholder-bg: color-mix(in oklab, var(--root-fg) 10%, transparent);
+		--grid-placeholder-stroke: color-mix(in oklab, var(--root-fg) 50%, transparent);
 		--grid-placeholder-radius: 1rem;
-		--grid-cell-stroke: var(--brand);
+		--grid-cell-stroke: var(--root-fg);
 		--grid-active-shadow: var(--shadow-4);
 	}
 
 	.card {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 	}
@@ -50,14 +61,10 @@
 	}
 
 	.card-header {
-		display: flex;
-		gap: var(--size-2);
-		align-items: center;
-		padding: var(--size-3) var(--size-3) 0 var(--size-5);
+		padding: var(--size-4) var(--size-5) 0;
 	}
 
 	.card-header h3 {
-		flex: 1;
 		margin: 0;
 		font-size: var(--font-size-3);
 	}
@@ -69,55 +76,122 @@
 		overflow: auto;
 	}
 
-	.remove {
+	.card-footer {
+		padding: 0 var(--size-5) var(--size-4);
+		text-align: end;
+
+		a {
+			display: inline-flex;
+			gap: var(--size-1);
+			align-items: center;
+		}
+	}
+
+	/* Covers the widget while editing, so a touch drag can start anywhere on it */
+	.edit-overlay {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: start;
+		justify-content: end;
+		padding: var(--size-3);
+		border-radius: inherit;
+	}
+
+	.grid-actions {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.125rem;
+		padding: 0.125rem;
+		background: var(--root-bg);
+		border: 1px solid color-mix(in oklab, var(--root-fg) 25%, transparent);
+		border-radius: 1rem;
+
+		button {
+			--btn-px: 0.3125rem;
+			--btn-py: 0.3125rem;
+			--btn-stroke: transparent;
+			--btn-radius: 50%;
+		}
+
+		[aria-disabled="true"] {
+			cursor: not-allowed;
+			border-color: transparent;
+			background: none;
+			opacity: 0.4;
+		}
+	}
+
+	grid-board:not([editing]) .edit-overlay {
+		display: none;
+	}
+
+	grid-board > :is(:hover, [data-grid-active]) .edit-overlay {
+		outline: 2px solid color-mix(in oklab, var(--root-fg) 50%, transparent);
+	}
+
+	.grid-actions .remove {
 		--btn-color: var(--form-error-color);
-		--btn-stroke: transparent;
 	}
 
 	[data-grid-handle="resize"] {
-		color: var(--brand);
-	}
-
-	grid-board > [data-grid-controls] {
-		gap: var(--size-1);
-		padding: var(--size-1);
-		background: var(--root-bg);
-		border: 1px solid color-mix(in oklab, var(--root-bg) 80%, var(--root-fg));
-		border-radius: 0.75rem;
-		box-shadow: var(--shadow-3);
-	}
-
-	grid-board > [data-grid-controls] button {
-		--btn-px: var(--size-1);
-		--btn-py: var(--size-1);
-		--btn-stroke: transparent;
+		color: color-mix(in oklab, var(--root-fg) 60%, transparent);
 	}
 
 	.kpi-value {
 		margin-block: 0 var(--size-2);
-		font-size: var(--font-size-6);
+		font-size: var(--font-size-7);
 		font-weight: 700;
 		line-height: 1.1;
 	}
 
-	.kpi-delta {
+	.kpi-detail {
 		margin: 0;
 		font-size: var(--font-size-1);
 	}
 
-	/* Fylgja UI: bar chart, vertical variant */
+	.period {
+		margin-block-end: var(--size-3);
+		inline-size: auto;
+	}
+
+	/* Fylgja UI: bar chart */
 	.bar-chart {
 		--table-py: 0.25rem;
-		--table-px: 0;
+		--table-px: 0 0.5rem;
 		--table-stroke: transparent;
 		--bar-color: var(--brand);
-		--bar-size: 100%;
-		inline-size: 100%;
+		--bar-size: 1.25rem;
+		--bar-label-size: 9rem;
+		--bar-value-size: 3rem;
 		font-size: var(--font-size-1);
+
+		tr {
+			grid-template-columns: var(--bar-label-size) 1fr;
+		}
 
 		:is(th, td) {
 			background: none;
 		}
+
+		tbody td {
+			align-items: center;
+
+			&::before {
+				content: "";
+				flex: none;
+				inline-size: calc(var(--value) / var(--max) * (100% - var(--bar-value-size)));
+				block-size: var(--bar-size);
+				border-radius: var(--radius-2, 0.25rem);
+				background: var(--bar-color);
+			}
+		}
+	}
+
+	.bar-chart.--vertical {
+		--table-px: 0;
+		--bar-size: 100%;
+		inline-size: 100%;
 
 		tbody tr {
 			flex: 1;
@@ -129,12 +203,9 @@
 			justify-content: end;
 
 			&::before {
-				content: "";
 				order: 1;
 				inline-size: var(--bar-size);
 				block-size: calc(var(--value) / var(--max) * (100% - 1lh));
-				border-radius: var(--radius-2, 0.25rem);
-				background: var(--bar-color);
 			}
 		}
 	}
@@ -346,18 +417,69 @@
 		}
 	}
 
-	.tasks {
+	.checklist {
 		display: grid;
+		gap: var(--size-2);
+		margin: 0 0 var(--size-4);
+		padding: 0;
+
+		label {
+			display: flex;
+			gap: var(--size-2);
+			align-items: center;
+		}
+
+		label:has(:checked) {
+			text-decoration: line-through;
+			color: color-mix(in oklab, currentColor 60%, transparent);
+		}
+	}
+
+	.checklist-add input {
+		flex: 1;
+		min-inline-size: 0;
+	}
+
+	.quick-actions {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
 		gap: var(--size-2);
 		margin: 0;
 		padding: 0;
 
-		li {
-			display: flex;
+		a {
+			display: grid;
 			gap: var(--size-2);
-			align-items: center;
-			justify-content: space-between;
+			place-items: center;
+			padding: var(--size-4) var(--size-2);
+			border-radius: 0.75rem;
+			background: color-mix(in oklab, var(--brand) 10%, transparent);
+			color: inherit;
+			text-align: center;
+			text-decoration: none;
 		}
+
+		a:hover {
+			background: color-mix(in oklab, var(--brand) 18%, transparent);
+		}
+	}
+
+	.nowrap {
+		white-space: nowrap;
+	}
+
+	.sku {
+		display: block;
+		font-weight: normal;
+		color: color-mix(in oklab, currentColor 70%, transparent);
+	}
+
+	.empty {
+		margin: 0;
+		padding: var(--size-3) var(--size-4);
+		border-inline-start: 3px solid var(--brand);
+		border-radius: 0.5rem;
+		background: color-mix(in oklab, var(--brand) 10%, transparent);
 	}
 
 	.toast {
