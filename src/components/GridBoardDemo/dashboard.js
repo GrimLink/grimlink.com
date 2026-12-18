@@ -87,6 +87,8 @@ export function mountDashboard({
 	const editOnly = document.querySelectorAll("[data-edit-only]");
 	/** @type {HTMLButtonElement|null} */
 	const undoButton = document.querySelector('[data-action="undo"]');
+	/** @type {HTMLButtonElement|null} */
+	const resetButton = document.querySelector('[data-action="reset"]');
 	const saved = readStorage(`${storageKey}:lang`);
 	/** @type {"en"|"nl"} */
 	let lang = saved === "nl" ? "nl" : "en";
@@ -295,7 +297,25 @@ export function mountDashboard({
 		writeStorage(storageKey, collect());
 		snapshot = null;
 		setEditing(false);
+		updateReset();
 		notify(TEXT[lang].saved);
+	}
+
+	function reset() {
+		writeStorage(storageKey, null);
+		render(DEFAULT_CARDS);
+		updateReset();
+		notify(TEXT[lang].resetDone);
+	}
+
+	/**
+	 * Only a saved layout can be reset, the default one already is.
+	 * @returns {void}
+	 */
+	function updateReset() {
+		if (resetButton) {
+			resetButton.disabled = !Array.isArray(readStorage(storageKey));
+		}
 	}
 
 	function cancel() {
@@ -319,6 +339,7 @@ export function mountDashboard({
 	render(Array.isArray(stored) ? stored : DEFAULT_CARDS);
 	applyText();
 	setEditing(false);
+	updateReset();
 
 	if (langSelect) {
 		langSelect.value = lang;
@@ -359,6 +380,9 @@ export function mountDashboard({
 				break;
 			case "cancel":
 				cancel();
+				break;
+			case "reset":
+				reset();
 				break;
 			case "undo":
 				undo();

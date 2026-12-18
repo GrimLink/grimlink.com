@@ -8,6 +8,7 @@ import {
 	Gauge,
 	LayoutDashboard,
 	ListChecks,
+	RotateCcw,
 	Package,
 	Plus,
 	ShoppingCart,
@@ -44,6 +45,10 @@ const icons = {
 			</select>
 		</div>
 		<div class="flex-wrap align gap-sm" role="toolbar" aria-label="Dashboard">
+			<button type="button" data-action="reset" data-view-only disabled>
+				<RotateCcw size={20} aria-hidden="true" />
+				<span data-text="reset">Reset dashboard</span>
+			</button>
 			<button type="button" data-action="edit" data-view-only>
 				<LayoutDashboard size={20} aria-hidden="true" />
 				<span data-text="edit">Customize dashboard</span>
