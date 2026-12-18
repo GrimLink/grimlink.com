@@ -12,6 +12,7 @@ export const mainMenu = [
 	{ url: socials.github, label: "GitHub", icon: "Github" },
 	{ url: "https://fylgja.dev/", label: "Fylgja CSS", icon: "Fylgja" },
 	{ url: "/mage/", label: "Mage CLI", icon: "Terminal" },
+	{ url: "/grid-board/", label: "Grid Board", icon: "LayoutDashboard" },
 	{ url: "/404/", label: "404", icon: "Ghost" },
 ];
 

@@ -1,0 +1,33 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import GridBoardDocs from "@/layouts/GridBoardDocs.astro";
+import { gridBoardRepo, gridBoardRef } from "@/loaders/grid-board-docs";
+
+export async function getStaticPaths() {
+	const docs = await getCollection("gridBoardDocs");
+	return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+interface Props {
+	doc: CollectionEntry<"gridBoardDocs">;
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+---
+
+<GridBoardDocs
+	title={doc.data.title}
+	description={doc.data.description}
+	breadcrumbs={[{ name: doc.data.title, item: Astro.url.pathname }]}
+>
+	<Content />
+	<hr />
+	<p>
+		<a
+			href={`${gridBoardRepo}/blob/${gridBoardRef}/${doc.data.path}`}
+			target="_blank"
+			rel="noopener noreferrer">View this page on GitHub</a
+		>
+	</p>
+</GridBoardDocs>

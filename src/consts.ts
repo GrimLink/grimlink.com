@@ -58,6 +58,11 @@ export const projects = [
 		url: "/mage/",
 	},
 	{
+		title: "Grid Board",
+		description: "An accessible dashboard grid custom element with drag, resize and keyboard support.",
+		url: "/grid-board/",
+	},
+	{
 		title: "Magento2 Storeinfo",
 		description: "Easily access and display Magento store information.",
 		url: "https://github.com/Siteation/magento2-storeinfo",

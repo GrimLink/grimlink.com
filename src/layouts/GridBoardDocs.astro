@@ -1,0 +1,111 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import { getGridBoardDocs, docHref } from "@/components/GridBoardDocs/nav";
+
+interface Props {
+	title: string;
+	metaTitle?: string;
+	description: string;
+	breadcrumbs: { name: string; item: string }[];
+}
+
+const { title, metaTitle = `${title} | Grid Board docs`, description, breadcrumbs } = Astro.props;
+const docs = await getGridBoardDocs();
+const current = Astro.url.pathname;
+---
+
+<PageLayout
+	title={metaTitle}
+	description={description}
+	breadcrumbs={[
+		{ name: "Home", item: "/" },
+		{ name: "Projects", item: "/projects/" },
+		{ name: "Grid Board", item: "/grid-board/" },
+		{ name: "Docs", item: "/grid-board/docs/" },
+		...breadcrumbs,
+	]}
+	class="container"
+	style="--my: var(--size-12) 0"
+>
+	<div class="docs-layout">
+		<nav aria-label="Grid Board docs">
+			<ul role="list">
+				<li>
+					<a href="/grid-board/">
+						<span aria-hidden="true">←</span> Back to grid-board
+					</a>
+				</li>
+				<li>
+					<a
+						href="/grid-board/docs/"
+						aria-current={current === "/grid-board/docs/" ? "page" : undefined}
+					>
+						Overview
+					</a>
+				</li>
+				{docs.map((doc) => (
+					<li>
+						<a href={docHref(doc)} aria-current={current === docHref(doc) ? "page" : undefined}>
+							{doc.data.title}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+		<article>
+			<h1>{title}</h1>
+			<slot />
+		</article>
+	</div>
+</PageLayout>
+
+<style>
+	.docs-layout {
+		display: grid;
+		grid-template-columns: minmax(0px, 1fr);
+		gap: var(--size-8);
+
+		@media (width >= 96ch) {
+			grid-template-columns: 24ch minmax(0, 1fr);
+			gap: var(--size-12);
+		}
+	}
+
+	nav {
+		align-self: start;
+		color: var(--color-muted);
+
+		@media (width >= 96ch) {
+			position: sticky;
+			top: var(--size-6);
+		}
+	}
+
+	ul {
+		display: grid;
+		gap: var(--size-2);
+		margin: 0;
+		padding: 0;
+	}
+
+	:any-link:not(:hover) {
+		text-decoration: none;
+	}
+
+	[aria-current="page"] {
+		color: var(--root-fg);
+		font-weight: bold;
+	}
+
+	article {
+		max-inline-size: 80ch;
+
+		> :global(h1) {
+			margin-block-start: 0;
+		}
+
+		> :global(h2) {
+			margin-block-start: var(--size-12);
+		}
+	}
+</style>

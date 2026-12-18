@@ -1,0 +1,46 @@
+---
+import { LayoutDashboard, Plus } from "@lucide/astro";
+import "./demo.css";
+---
+
+<div class="grid-board-demo">
+	<div class="page-head flex-wrap align gap">
+		<div class="flex-wrap align gap-sm">
+			<label for="grid-board-lang" class="sr-only" data-text="language">Language</label>
+			<select id="grid-board-lang" data-lang>
+				<option value="en">English</option>
+				<option value="nl" lang="nl">Nederlands</option>
+			</select>
+		</div>
+		<div class="flex-wrap align gap-sm" role="toolbar" aria-label="Dashboard">
+			<button type="button" data-action="edit" data-view-only>
+				<LayoutDashboard size={20} aria-hidden="true" />
+				<span data-text="edit">Edit layout</span>
+			</button>
+			<span class="flex-wrap align gap-sm" data-edit-only hidden>
+				<button type="button" popovertarget="grid-board-add-menu">
+					<Plus size={20} aria-hidden="true" />
+					<span data-text="add">Add card</span>
+				</button>
+				<menu
+					id="grid-board-add-menu"
+					popover
+					role="list"
+					data-add-menu
+					style="--btn-stroke: transparent; --popover-padding: 0.25rem; --popover-offset: 0.25rem 0; --size-x: 14rem;"
+				></menu>
+				<button type="button" data-action="compact" data-text="compact">Close gaps</button>
+				<button type="button" data-action="reset" data-text="reset">Reset</button>
+				<button type="button" data-action="cancel" data-text="cancel">Cancel</button>
+				<button type="button" class="--primary" data-action="save" data-text="save">Save</button>
+			</span>
+		</div>
+	</div>
+	<p class="hint" data-edit-only hidden data-text="hint"></p>
+	<grid-board columns="12" stack-below="48rem"></grid-board>
+	<div class="toast-region grid gap-sm" role="status" data-toast-region></div>
+</div>
+
+<script>
+	import "./cards.js";
+</script>

@@ -1,0 +1,193 @@
+---
+import { Code } from "astro:components";
+import { Accessibility, Keyboard, LayoutGrid, Languages, MousePointerClick, Paintbrush } from "@lucide/astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import Card from "@fylgja/Card.astro";
+import GridBoardDemo from "@/components/GridBoardDemo/index.astro";
+import { gridBoardRepo } from "@/loaders/grid-board-docs";
+
+const pageTitle = "Grid Board";
+const pageDescription =
+	"An accessible, framework free custom element for draggable and resizable dashboard grids, laid out with CSS grid.";
+
+const themes = { light: "github-light-default", dark: "github-dark-default" } as const;
+
+const install = {
+	npm: "npm install @grimlink/grid-board",
+	imports: `import "@grimlink/grid-board";
+import "@grimlink/grid-board/grid-board.css";`,
+	cdn: `<link
+	rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/@grimlink/grid-board@1/dist/grid-board.min.css"
+>
+<script
+	src="https://cdn.jsdelivr.net/npm/@grimlink/grid-board@1/dist/grid-board.iife.min.js"
+></script>`,
+};
+
+const example = `<grid-board columns="12" editing>
+	<section data-grid-item="sales" data-w="6" data-h="2">
+		<h2>Sales</h2>
+	</section>
+	<section data-grid-item="orders" data-x="6" data-w="6" data-h="2">
+		<h2>Orders</h2>
+	</section>
+</grid-board>`;
+
+const features = [
+	{
+		icon: Keyboard,
+		title: "Keyboard first",
+		text: "Every item is a control in edit mode. Arrow keys move it, Shift and the arrow keys resize it, Escape undoes a move.",
+	},
+	{
+		icon: MousePointerClick,
+		title: "No dragging required",
+		text: "Click an item to pick it up, then use the toolbar to move and resize it, as WCAG 2.5.7 asks for.",
+	},
+	{
+		icon: Accessibility,
+		title: "Announced to screen readers",
+		text: "Every pick up, move, resize and drop is announced in a polite live region.",
+	},
+	{
+		icon: LayoutGrid,
+		title: "Plain CSS grid",
+		text: "No absolute positioning. The DOM stays in reading order, and items stack in one column on small screens.",
+	},
+	{
+		icon: Paintbrush,
+		title: "Styled your way",
+		text: "The CSS does layout only, wrapped in :where(), so Fylgja, Tailwind or your own classes always win.",
+	},
+	{
+		icon: Languages,
+		title: "Translatable",
+		text: "Every announcement and control name can be replaced, the demo below switches between English and Dutch.",
+	},
+];
+---
+
+<PageLayout
+	title={pageTitle}
+	description={pageDescription}
+	breadcrumbs={[
+		{ name: "Home", item: "/" },
+		{ name: "Projects", item: "/projects/" },
+		{ name: pageTitle, item: "/grid-board/" },
+	]}
+	class="container flex-col gap"
+	style="--my: var(--size-8) var(--size-16); --gap: var(--size-16)"
+>
+	<section class="hero grid-cols gap align-center" aria-labelledby="intro" style="--lg_grid-cols: 2">
+		<div class="flow" style="--flow: var(--size-6)">
+			<h1 id="intro" class="text-gradient">{pageTitle}</h1>
+			<p class="lead">{pageDescription}</p>
+			<p>
+				Most dashboard grid libraries are not accessible, including the popular GridStack. Grid
+				Board is built from the ground up so every layout change works with a keyboard, with single
+				clicks, and with a screen reader.
+			</p>
+			<div class="flex-wrap gap">
+				<a href="#demo" class="btn --primary">Try the demo</a>
+				<a href="/grid-board/docs/" class="btn">Read the docs</a>
+				<a href={gridBoardRepo} class="btn" target="_blank" rel="noopener noreferrer">
+					View on GitHub
+				</a>
+			</div>
+		</div>
+		<figure class="code-window">
+			<figcaption>index.html</figcaption>
+			<Code code={example} lang="html" themes={themes} defaultColor={false} />
+		</figure>
+	</section>
+
+	<section aria-labelledby="demo">
+		<h2 id="demo">Live demo</h2>
+		<p>
+			Press <strong>Edit layout</strong>, then drag the cards, use the arrow keys, or click a card
+			and use its toolbar. Your layout is saved in this browser.
+		</p>
+		<GridBoardDemo />
+	</section>
+
+	<section aria-labelledby="features">
+		<h2 id="features">Features</h2>
+		<ul role="list" class="auto-grid gap" style="--max-col-size: 30ch">
+			{features.map(({ icon: Icon, title, text }) => (
+				<Card tag="li" class="flow">
+					<span class="icon">
+						<Icon aria-hidden="true" />
+					</span>
+					<h3>{title}</h3>
+					<p>{text}</p>
+				</Card>
+			))}
+		</ul>
+	</section>
+
+	<section aria-labelledby="install">
+		<h2 id="install">Install</h2>
+		<Code code={install.npm} lang="bash" themes={themes} defaultColor={false} />
+		<p>Then import the element and its CSS:</p>
+		<Code code={install.imports} lang="js" themes={themes} defaultColor={false} />
+		<p>Or load it from a CDN, which exposes a <code>GridBoard</code> global:</p>
+		<Code code={install.cdn} lang="html" themes={themes} defaultColor={false} />
+	</section>
+
+	<section aria-labelledby="learn-more">
+		<h2 id="learn-more">Learn more</h2>
+		<p>
+			The <a href="/grid-board/docs/">docs</a> cover the{" "}
+			<a href="/grid-board/docs/keyboard-and-pointer/">keyboard and pointer controls</a>, every{" "}
+			<a href="/grid-board/docs/attributes/">attribute</a>, the{" "}
+			<a href="/grid-board/docs/api/">methods and events</a>,{" "}
+			<a href="/grid-board/docs/labels/">translations</a> and{" "}
+			<a href="/grid-board/docs/styling/">styling</a>.
+		</p>
+	</section>
+</PageLayout>
+
+<style>
+	.hero h1 {
+		--gradient-from: var(--root-fg);
+		--gradient-to: light-dark(var(--brand), color-mix(in oklch, var(--brand) 60%, var(--root-fg)));
+		--gradient-angle: 120deg;
+		inline-size: fit-content;
+		font-size: clamp(var(--font-size-8), 10vw, 5rem);
+	}
+
+	.code-window {
+		inline-size: 100%;
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid color-mix(in oklab, var(--root-fg) 15%, transparent);
+		border-radius: var(--card-radius, 1rem);
+		box-shadow:
+			var(--shadow-4),
+			0 0 6rem color-mix(in oklab, var(--brand) 35%, transparent);
+
+		figcaption {
+			padding: var(--size-2) var(--size-4);
+			background: color-mix(in oklab, var(--root-fg) 8%, var(--root-bg));
+			color: var(--color-muted);
+			font-size: var(--font-size-1);
+		}
+
+		:global(pre) {
+			margin: 0;
+			padding: var(--size-6);
+			border-radius: 0;
+			font-size: var(--font-size-2);
+		}
+	}
+
+	.card .icon {
+		display: inline-grid;
+		place-items: center;
+		padding: var(--size-3);
+		border-radius: 0.5rem;
+		background: color-mix(in oklab, var(--brand) 18%, transparent);
+		color: light-dark(var(--brand), color-mix(in oklch, var(--brand) 60%, var(--root-fg)));
+	}
+</style>
