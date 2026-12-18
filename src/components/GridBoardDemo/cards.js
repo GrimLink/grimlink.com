@@ -20,18 +20,12 @@ const CHECK_ICON = icon(
 	24,
 );
 /**
- * The single click move and resize buttons, as `data-grid-action`, label key and icon.
- * @type {Array<[string, "moveLeft"|"moveUp"|"moveDown"|"moveRight"|"narrower"|"wider"|"shorter"|"taller", string]>}
+ * The single click resize buttons, as `data-grid-action`, label key and icon.
+ * @type {Array<[string, "narrower"|"wider", string]>}
  */
 const GRID_ACTIONS = [
-	["left", "moveLeft", icon('<path d="m15 18-6-6 6-6"/>', 16)],
-	["up", "moveUp", icon('<path d="m18 15-6-6-6 6"/>', 16)],
-	["down", "moveDown", icon('<path d="m6 9 6 6 6-6"/>', 16)],
-	["right", "moveRight", icon('<path d="m9 18 6-6-6-6"/>', 16)],
 	["narrower", "narrower", icon('<path d="M12 2v20M21 8l-4 4 4 4M3 8l4 4-4 4"/>', 16)],
 	["wider", "wider", icon('<path d="M12 2v20M17 8l4 4-4 4M7 8l-4 4 4 4"/>', 16)],
-	["shorter", "shorter", icon('<path d="m16 21-4-4-4 4M16 3l-4 4-4-4M22 12H2"/>', 16)],
-	["taller", "taller", icon('<path d="M22 12H2M8 17l4 4 4-4M8 7l4-4 4 4"/>', 16)],
 ];
 const AOV_PERIOD = "year";
 const ARROW_ICON = icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 16);
@@ -195,7 +189,7 @@ mountDashboard({
 			<div class="card-content">${body(card, text)}</div>
 			${footer(card.type, text)}
 			<div class="edit-overlay" data-grid-drag>
-				<div class="grid-actions" role="toolbar" aria-label="${text.arrange}" focusgroup="toolbar">${GRID_ACTIONS.map(
+				<div class="grid-actions" role="toolbar" aria-label="${text.widgetActions}" focusgroup="toolbar">${GRID_ACTIONS.map(
 					([action, label, svg]) =>
 						`<button type="button" data-grid-action="${action}" aria-label="${text[label]}">${svg}</button>`,
 				).join("")}<button type="button" class="remove" aria-label="${text.remove} ${title}" data-remove data-grid-keep>${TRASH_ICON}</button></div>
