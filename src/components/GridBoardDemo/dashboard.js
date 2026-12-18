@@ -62,7 +62,7 @@ function focusFirst(root, selector) {
  * @param {string} options.storageKey
  * @param {(card: Card, text: Text) => HTMLElement} options.renderCard
  * @param {(message: string) => HTMLElement} options.renderToast
- * @param {string} options.menuItemClass Classes for the buttons in the add card menu.
+ * @param {string} options.menuItemClass Classes for the buttons in the add widget panel.
  * @returns {void}
  */
 export function mountDashboard({
@@ -93,12 +93,6 @@ export function mountDashboard({
 		button.setAttribute("data-action", "add");
 		button.setAttribute("data-card-type", type);
 		button.setAttribute("data-text", type);
-
-		if (menu) {
-			button.setAttribute("popovertarget", menu.id);
-			button.setAttribute("popovertargetaction", "hide");
-		}
-
 		item.append(button);
 		menu?.append(item);
 	});
@@ -390,6 +384,8 @@ export function mountDashboard({
 					type,
 				});
 
+				// Closing the panel first, as it hands focus back to its opener
+				action?.closest("dialog")?.close();
 				quietly(() => board.addItem(el));
 				record({ added: el });
 				el.focus();
@@ -401,7 +397,10 @@ export function mountDashboard({
 	// A host page shortcut, as many admin screens have. The grid stops every key
 	// it handles, so picking up with Enter or cancelling with Escape never lands here.
 	window.addEventListener("keydown", (event) => {
-		if (!board.editing) {
+		if (
+			!board.editing ||
+			(event.target instanceof Element && event.target.closest("dialog"))
+		) {
 			return;
 		}
 

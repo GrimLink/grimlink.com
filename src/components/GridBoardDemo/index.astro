@@ -1,5 +1,5 @@
 ---
-import { LayoutDashboard, Plus, Undo2 } from "@lucide/astro";
+import { LayoutDashboard, Plus, Undo2, X } from "@lucide/astro";
 import "./demo.css";
 ---
 
@@ -18,17 +18,10 @@ import "./demo.css";
 				<span data-text="edit">Customize dashboard</span>
 			</button>
 			<span class="flex-wrap align gap-sm" data-edit-only hidden>
-				<button type="button" popovertarget="grid-board-add-menu">
+				<button type="button" commandfor="grid-board-add" command="show-modal">
 					<Plus size={20} aria-hidden="true" />
 					<span data-text="add">Add widget</span>
 				</button>
-				<menu
-					id="grid-board-add-menu"
-					popover
-					role="list"
-					data-add-menu
-					style="--btn-stroke: transparent; --popover-padding: 0.25rem; --popover-offset: 0.25rem 0; --size-x: 14rem;"
-				></menu>
 				<button type="button" data-action="undo" disabled>
 					<Undo2 size={20} aria-hidden="true" />
 					<span data-text="undo">Undo</span>
@@ -39,6 +32,21 @@ import "./demo.css";
 			</span>
 		</div>
 	</div>
+	<dialog
+		id="grid-board-add"
+		closedby="any"
+		class="offcanvas open:flex flex-col"
+		aria-labelledby="grid-board-add-title"
+	>
+		<div class="flex align gap">
+			<h2 id="grid-board-add-title" data-text="add">Add widget</h2>
+			<button type="button" commandfor="grid-board-add" command="close">
+				<X size={20} aria-hidden="true" />
+				<span class="sr-only" data-text="close">Close</span>
+			</button>
+		</div>
+		<ul role="list" class="scroll-y scroll-mask" data-add-menu style="--btn-stroke: transparent"></ul>
+	</dialog>
 	<grid-board columns="4" max-row="60" stack-below="48rem"></grid-board>
 	<div class="toast-region grid gap-sm" role="status" data-toast-region></div>
 </div>

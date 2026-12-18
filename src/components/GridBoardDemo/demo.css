@@ -11,8 +11,26 @@
 		display: none;
 	}
 
-	[data-add-menu] button {
-		--align: center start;
+	.offcanvas {
+		gap: var(--size-4);
+
+		> div {
+			justify-content: space-between;
+		}
+
+		h2 {
+			margin: 0;
+			font-size: var(--font-size-4);
+		}
+	}
+
+	[data-add-menu] {
+		margin: 0;
+		padding: 0;
+
+		button {
+			--align: center start;
+		}
 	}
 
 	.toast-region {
