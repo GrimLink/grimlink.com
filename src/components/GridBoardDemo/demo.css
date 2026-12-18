@@ -462,10 +462,6 @@
 		a:hover {
 			background: color-mix(in oklab, var(--brand) 18%, transparent);
 		}
-
-		svg {
-			color: var(--brand);
-		}
 	}
 
 	.nowrap {
