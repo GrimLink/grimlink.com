@@ -15,11 +15,6 @@
 		--align: center start;
 	}
 
-	.hint {
-		margin-block: 0 var(--size-4);
-		color: color-mix(in oklab, currentColor 70%, transparent);
-	}
-
 	.toast-region {
 		position: fixed;
 		inset-block-end: var(--size-6);
