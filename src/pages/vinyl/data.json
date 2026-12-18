@@ -1015,6 +1015,17 @@
 			"youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_m6djmK8Ai0I-1CmEtWv5v5d4lVPNMpa3Y"
 		},
 		{
+			"artist": "Lorien Testard, Alice Duport-Percier",
+			"title": "Clair Obscur: Expedition 33 (Original Soundtrack)",
+			"year": 2026,
+			"genres": ["Ambient", "Classical", "Game Soundtrack"],
+			"image": "clair-obscur-expedition-33.jpg",
+			"vinyl": "clair-obscur-expedition-33-vinyl.jpg",
+			"discogs": "https://www.discogs.com/release/36425632-Lorien-Testard-Alice-Duport-Percier-Clair-Obscur-Expedition-33-Original-Soundtrack",
+			"blackscreen": "https://blackscreenrecords.com/products/clair-obscur-expedition-33",
+			"youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k1JNTGqS37d2tB4SvtJ_xd9Bj3MSlGCjo"
+		},
+		{
 			"artist": "Jake Kaufman, Yuzo Koshiro",
 			"title": "Mina the Hollower (Original Soundtrack)",
 			"year": 2026,
@@ -1109,18 +1120,6 @@
 			"draft": true
 		},
 		{
-			"artist": "Lorien Testard, Alice Duport-Percier",
-			"title": "Clair Obscur: Expedition 33 (Original Soundtrack)",
-			"year": 2026,
-			"genres": ["Ambient", "Classical", "Game Soundtrack"],
-			"image": "clair-obscur-expedition-33.jpg",
-			"vinyl": "clair-obscur-expedition-33-vinyl.jpg",
-			"discogs": "https://www.discogs.com/release/36425632-Lorien-Testard-Alice-Duport-Percier-Clair-Obscur-Expedition-33-Original-Soundtrack",
-			"blackscreen": "https://blackscreenrecords.com/products/clair-obscur-expedition-33",
-			"youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_k1JNTGqS37d2tB4SvtJ_xd9Bj3MSlGCjo",
-			"draft": true
-		},
-		{
 			"artist": "Bear McCreary",
 			"title": "God of War Sons of Sparta (Original Soundtrack)",
 			"year": 2027,
@@ -1180,6 +1179,17 @@
 			"vinyl": "sea-of-stars-throes-of-the-watchmaker-vinyl.jpg",
 			"blackscreen": "https://blackscreenrecords.com/products/sea-of-stars-throes-of-the-watchmaker",
 			"youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_kez1XgCv5Ki2U3HXcU60MY9Ro_SSiejGc",
+			"draft": true
+		},
+		{
+			"artist": "Christophe Héral, Grant Kirkhope, Billy Martin",
+			"title": "Rayman Legends Retold (Original Soundtrack)",
+			"year": 2027,
+			"genres": ["Game Soundtrack"],
+			"image": "rayman-legends-retold.jpg",
+			"vinyl": "rayman-legends-retold-vinyl.jpg",
+			"blackscreen": "https://blackscreenrecords.com/products/rayman-legends-retold?variant=54278547177738",
+			"youtubeMusic": "https://music.youtube.com/playlist?list=OLAK5uy_mYNcDfM4lhKz4oq-t3QjGRbvBZoceyjqw",
 			"draft": true
 		}
 	]
