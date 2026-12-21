@@ -13,6 +13,11 @@
 		display: none;
 	}
 
+	/* The grid cannot be edited while it is stacked */
+	&:has(grid-board[data-grid-stacked]) [data-action="edit"] {
+		display: none;
+	}
+
 	.offcanvas {
 		padding: 0;
 
@@ -49,6 +54,13 @@
 		--grid-placeholder-radius: 1rem;
 		--grid-cell-stroke: var(--root-fg);
 		--grid-active-shadow: var(--shadow-4);
+	}
+
+	/* Half width widgets side by side once a stacked row has room for two */
+	@container grid-board-demo (inline-size >= 24rem) {
+		grid-board {
+			--grid-stack-columns: 2;
+		}
 	}
 
 	.card {
@@ -101,7 +113,6 @@
 	}
 
 	.grid-actions {
-		zoom: calc(1 / var(--grid-zoom, 1));
 		display: inline-flex;
 		flex-wrap: wrap;
 		gap: 0.125rem;
@@ -131,13 +142,6 @@
 
 	grid-board > :is(:hover, [data-grid-active]) .edit-overlay {
 		outline: 2px solid color-mix(in oklab, var(--root-fg) 50%, transparent);
-	}
-
-	/* Named, as the grid is the nearest container and keeps its wide width while zoomed. The cards only have room for remove, the grips still resize */
-	@container grid-board-demo (inline-size < 48rem) {
-		.grid-actions [data-grid-action] {
-			display: none;
-		}
 	}
 
 	.grid-actions .remove {

@@ -327,6 +327,17 @@ export function mountDashboard({
 		}
 	}
 
+	// Turning a phone can end edit mode, keep the work rather than lose it
+	board.addEventListener("grid:stackchange", (event) => {
+		if (/** @type {CustomEvent} */ (event).detail.endedEditing) {
+			writeStorage(storageKey, collect());
+			snapshot = null;
+			setEditing(false);
+			updateReset();
+			notify(TEXT[lang].editEnded);
+		}
+	});
+
 	// A pointer drag reports every step, record only the drop that ends it
 	board.addEventListener("grid:change", () => {
 		if (board.editing && !paused && !board.hasAttribute("data-grid-busy")) {
