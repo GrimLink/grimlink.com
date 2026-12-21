@@ -2,12 +2,19 @@
 @import "@grimlink/grid-board/grid-board.css" layer(components);
 
 .grid-board-demo {
+	container: grid-board-demo / inline-size;
+
 	.page-head {
 		justify-content: space-between;
 		margin-block-end: var(--size-4);
 	}
 
 	[data-edit-only][hidden] {
+		display: none;
+	}
+
+	/* The grid cannot be edited while it is stacked */
+	&:has(grid-board[data-grid-stacked]) [data-action="edit"] {
 		display: none;
 	}
 
@@ -47,6 +54,13 @@
 		--grid-placeholder-radius: 1rem;
 		--grid-cell-stroke: var(--root-fg);
 		--grid-active-shadow: var(--shadow-4);
+	}
+
+	/* Half width widgets side by side once a stacked row has room for two */
+	@container grid-board-demo (inline-size >= 24rem) {
+		grid-board {
+			--grid-stack-columns: 2;
+		}
 	}
 
 	.card {
