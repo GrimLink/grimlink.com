@@ -2,6 +2,8 @@
 @import "@grimlink/grid-board/grid-board.css" layer(components);
 
 .grid-board-demo {
+	container: grid-board-demo / inline-size;
+
 	.page-head {
 		justify-content: space-between;
 		margin-block-end: var(--size-4);
@@ -99,6 +101,7 @@
 	}
 
 	.grid-actions {
+		zoom: calc(1 / var(--grid-zoom, 1));
 		display: inline-flex;
 		flex-wrap: wrap;
 		gap: 0.125rem;
@@ -128,6 +131,13 @@
 
 	grid-board > :is(:hover, [data-grid-active]) .edit-overlay {
 		outline: 2px solid color-mix(in oklab, var(--root-fg) 50%, transparent);
+	}
+
+	/* Named, as the grid is the nearest container and keeps its wide width while zoomed. The cards only have room for remove, the grips still resize */
+	@container grid-board-demo (inline-size < 48rem) {
+		.grid-actions [data-grid-action] {
+			display: none;
+		}
 	}
 
 	.grid-actions .remove {
