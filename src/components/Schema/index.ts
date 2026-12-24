@@ -1,4 +1,4 @@
-import Schema from "@fylgja/Schema.astro";
+import Schema from "@fylgja/astro/components/Schema.astro";
 import Me from "./Me.astro";
 import Site from "./Site.astro";
 import BlogPosting from "./BlogPosting.astro";

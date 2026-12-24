@@ -64,7 +64,7 @@ const pageDescription =
 	<h1>{pageTitle}</h1>
 	<p>{pageDescription}</p>
 
-	<div class="markdown-alert markdown-alert-warning" hidden>
+	<div class="callout" data-callout="warning" hidden>
 		<p>
 			Your browser does not support <code>corner-shape</code> yet, so the previews only show
 			the border-radius. Chrome and Edge support it from version 139.
@@ -231,7 +231,7 @@ const pageDescription =
 	const params = new URLSearchParams(location.search);
 	if (params.has("r")) radius.value = params.get("r")!;
 	if (params.has("q")) shape.value = params.get("q")!;
-	document.querySelector<HTMLElement>(".markdown-alert")!.hidden = supported;
+	document.querySelector<HTMLElement>(".callout")!.hidden = supported;
 
 	form.addEventListener("input", (event) => {
 		if (event.target === slider) shape.value = `superellipse(${slider.value})`;
