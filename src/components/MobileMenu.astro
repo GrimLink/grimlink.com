@@ -42,10 +42,10 @@ interface Props {
 	}[];
 }
 
-const { id = "mobile-menu", title = "Menu", items } = Astro.props;
+const { id = "mobile-menu", title = "Explore", items } = Astro.props;
 ---
 
-<Offcanvas id={id} title={title} label={`Open ${title}`} closeLabel={`Close ${title}`}>
+<Offcanvas id={id} title={title} label="Open menu" closeLabel="Close menu">
 	<svg
 		slot="trigger"
 		class="menu-icon"
@@ -113,7 +113,12 @@ const { id = "mobile-menu", title = "Menu", items } = Astro.props;
 		transform-origin: left center;
 	}
 
+	nav {
+		margin-inline: calc(var(--size-6) * -1);
+	}
+
 	ul .btn {
+		--btn-px: var(--size-6);
 		--btn-radius: 0;
 		--btn-active-bg: var(--brand);
 		--btn-active-color: var(--on-brand);

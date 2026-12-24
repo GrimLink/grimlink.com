@@ -32,6 +32,33 @@ import { mainMenu } from "@/menus";
 			--btn-stroke: transparent;
 		}
 
+		/* The pressed state of the toggle, so dark mode, hides its own hover. */
+		:global(.theme-button[aria-pressed="true"]:not(:active):hover) {
+			--btn-active-bg: color-mix(in srgb, currentcolor, transparent 86%);
+		}
+
+		/* The search is a labelled field on wide screens, the icon takes its size from the font. */
+		:global(.search-open) {
+			--btn-px: 0.375rem;
+			--btn-stroke: transparent;
+			color: inherit;
+			font-size: 1.5rem;
+		}
+
+		:global(.search-open > :not(svg)) {
+			display: none !important;
+		}
+
+		:global(.search-open svg) {
+			stroke-width: 2.5;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			:global(.search-open:is(:hover, :focus-visible) svg) {
+				animation: search-around 0.9s ease-in-out;
+			}
+		}
+
 		@container (not scroll-state(scrolled: none)) {
 			z-index: 5;
 			position: sticky;
@@ -45,6 +72,12 @@ import { mainMenu } from "@/menus";
 
 		@container (scroll-state(scrolled: top)) or (not scroll-state(scrollable: top)) {
 			translate: 0 0;
+		}
+	}
+
+	.inline-flex {
+		@media (width < 360px) {
+			gap: 0;
 		}
 	}
 
@@ -68,6 +101,18 @@ import { mainMenu } from "@/menus";
 			.symbol {
 				opacity: 0;
 			}
+		}
+	}
+
+	@keyframes search-around {
+		20% {
+			transform: translate(-3px, -1px) rotate(-12deg);
+		}
+		45% {
+			transform: translate(1px, -3px) rotate(8deg);
+		}
+		70% {
+			transform: translate(3px, 1px) rotate(14deg);
 		}
 	}
 </style>
