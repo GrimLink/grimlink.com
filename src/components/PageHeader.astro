@@ -1,4 +1,5 @@
 ---
+import Search from "@fylgja/astro/components/Search.astro";
 import ThemeToggle from "@fylgja/astro/components/ThemeToggle.astro";
 import RssBtn from "@/components/RssBtn.astro";
 import MobileMenu from "@/components/MobileMenu.astro";
@@ -14,6 +15,7 @@ import { mainMenu } from "@/menus";
 		<span class="symbol">&gt;</span>
 	</a>
 	<div class="inline-flex gap">
+		<Search />
 		<ThemeToggle variant="button" />
 		<RssBtn />
 		<MobileMenu items={mainMenu} />
