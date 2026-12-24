@@ -15,7 +15,7 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fylgja/astro": "^0.4.0",
+    "@fylgja/astro": "^0.5.0",
     "@fylgja/badge": "^2.1.0",
     "@fylgja/callout": "^1.0.2",
     "@fylgja/card": "^2.0.4",
