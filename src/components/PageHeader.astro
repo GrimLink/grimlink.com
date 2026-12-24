@@ -1,5 +1,5 @@
 ---
-import ThemeToggleBtn from "@/components/ThemeToggle/btn.astro";
+import ThemeToggle from "@fylgja/astro/components/ThemeToggle.astro";
 import RssBtn from "@/components/RssBtn.astro";
 import MobileMenu from "@/components/MobileMenu.astro";
 
@@ -14,7 +14,7 @@ import { mainMenu } from "@/menus";
 		<span class="symbol">&gt;</span>
 	</a>
 	<div class="inline-flex gap">
-		<ThemeToggleBtn />
+		<ThemeToggle variant="button" />
 		<RssBtn />
 		<MobileMenu items={mainMenu} />
 	</div>

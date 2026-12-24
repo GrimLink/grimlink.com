@@ -6,7 +6,6 @@
     "strictNullChecks": true,
     "baseUrl": ".",
     "paths": {
-      "@fylgja/*": ["src/components/fylgja/*"],
       "@/*": ["src/*"],
     },
   },

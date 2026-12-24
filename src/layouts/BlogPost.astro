@@ -2,22 +2,21 @@
 import "@/assets/main.css";
 import type { CollectionEntry } from "astro:content";
 
-import Head from "@fylgja/Head.astro";
+import Head from "@fylgja/astro/components/Head.astro";
 import { Font } from "astro:assets";
 import ServiceWorker from "@/components/ServiceWorker.astro";
-import ThemeToggleJs from "@/components/ThemeToggle/script.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import PageFooter from "@/components/PageFooter.astro";
 import { SchemaMe, SchemaSite, SchemaBlogPosting, SchemaBreadcrumbs } from "@/components/Schema";
-import Speculation from "@fylgja/Speculation.astro";
+import Speculation from "@fylgja/astro/components/Speculation.astro";
 import Season from "@/components/Season/index.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 import PostNavigation from "@/components/PostNavigation.astro";
 import DiscussionLinks from "@/components/DiscussionLinks.astro";
 import Tags from "@/components/Tags.astro";
 import ImageGallery from "@/components/ImageGallery/index.astro";
-import ShareButton from "@fylgja/ShareButton.astro";
-import ShareBluesky from "@fylgja/ShareBluesky.astro";
+import Share from "@fylgja/astro/components/Share.astro";
+import BlueskyIcon from "@/assets/bluesky.svg?raw";
 
 import PlaceHolderImg from "@/assets/blog.webp";
 import {
@@ -70,13 +69,13 @@ const hasTags = tags && tags.length > 0;
 		publisher={author}
 		image={image || PlaceHolderImg}
 		themeColor={themeColor}
+		themeColorDark="#111"
 		sitemap="/sitemap-index.xml"
 		manifest={`/manifest.webmanifest${dateHash}`}
 		rss={rssUrl}
 		fediverse="@GrimLink@mastodon.social"
 	>
 		<Font cssVariable="--family-heading" preload={[{ subset: "latin" }]} />
-		<ThemeToggleJs />
 		<Speculation />
 		<slot name="head" />
 		<SchemaSite />
@@ -130,10 +129,19 @@ const hasTags = tags && tags.length > 0;
 				<div>
 					{discussions && <DiscussionLinks sources={discussions} />}
 				</div>
-				<div class="inline-flex gap-sm">
-					<ShareBluesky url={new URL(Astro.url)} class="btn --primary" />
-					<ShareButton url={new URL(Astro.url)} title={title} class="btn --primary" />
-				</div>
+				<Share
+					title={title}
+					text={description}
+					links={[
+						{
+							label: "Bluesky",
+							href: "https://bsky.app/intent/compose?text={title}%20{url}",
+							icon: BlueskyIcon,
+						},
+					]}
+					position="block-start span-inline-start"
+					class="btn --primary"
+				/>
 			</div>
 			<hr />
 			<PostNavigation prev={prev} next={next} />

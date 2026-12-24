@@ -1,7 +1,7 @@
 {
   "name": "grimlink.com",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -15,15 +15,17 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fylgja/badge": "^2.0.0",
-    "@fylgja/card": "^2.0.2",
-    "@fylgja/form-extend": "^1.1.0",
+    "@fylgja/astro": "^0.4.0",
+    "@fylgja/badge": "^2.1.0",
+    "@fylgja/callout": "^1.0.2",
+    "@fylgja/card": "^2.0.4",
+    "@fylgja/form-extend": "^1.1.1",
     "@fylgja/input-group": "^2.0.1",
-    "@grimlink/grid-board": "^1.1.0",
-    "@lucide/astro": "^1.24.0",
-    "astro": "^7.5.2",
-    "fylgja": "^2.2.2",
-    "sharp": "^0.35.3"
+    "@grimlink/grid-board": "^1.1.1",
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.3",
+    "fylgja": "^2.4.0",
+    "sharp": "^0.35.6"
   },
   "allowScripts": {
     "fsevents@2.3.3": true

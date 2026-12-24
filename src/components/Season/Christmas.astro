@@ -2,22 +2,14 @@
 
 <style is:inline>
 	:root {
-		--snow: hsl(210 40% 98%);
-		--snow-edge: hsl(210 30% 82%);
-		--drift: hsl(210 45% 92%);
-		--flake: hsl(205 45% 80%);
-		--snow-bed: hsl(210 40% 85%);
+		--snow: light-dark(hsl(210 40% 98%), hsl(0 0% 96%));
+		--snow-edge: light-dark(hsl(210 30% 82%), hsl(210 15% 55%));
+		--drift: light-dark(hsl(210 45% 92%), var(--snow));
+		--flake: light-dark(hsl(205 45% 80%), hsl(210 30% 80% / 40%));
+		--snow-bed: light-dark(hsl(210 40% 85%), hsl(210 25% 84%));
 		--pine-dark: hsl(150 45% 18%);
 		--pine: hsl(140 40% 28%);
 		--pine-light: hsl(130 35% 38%);
-	}
-
-	[data-theme="dark"] {
-		--snow: hsl(0 0% 96%);
-		--snow-edge: hsl(210 15% 55%);
-		--drift: var(--snow);
-		--flake: hsl(210 30% 80% / 40%);
-		--snow-bed: hsl(210 25% 84%);
 	}
 
 	.page-header,

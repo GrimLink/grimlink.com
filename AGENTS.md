@@ -4,7 +4,7 @@ This file contains foundational mandates and project context for AI assistants (
 
 ## Project Context
 - **Tech Stack:** Astro (Static Site Generation).
-- **Styling:** [Fylgja CSS](https://fylgja.dev) (using `@fylgja/base`, `@fylgja/tokens`, and `@fylgja/utilities`).
+- **Styling:** [Fylgja CSS](https://fylgja.dev) (using `@fylgja/base`, `@fylgja/tokens`, and `@fylgja/utilities`). The [`@fylgja/astro`](https://github.com/fylgja/astro) integration loads the stylesheets through `autoInclude` in `astro.config.mjs`, and adds the Markdown plugins and components. `src/assets/main.css` holds the site's own styles and loads after them.
 - **No Starlight:** This project does **not** use Astro Starlight. Avoid assuming its presence or using its components/conventions.
 
 ## Engineering Standards & Patterns
