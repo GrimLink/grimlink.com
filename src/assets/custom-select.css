@@ -1,9 +1,9 @@
-.custom-select,
-.custom-select::picker(select) {
+.custom-select select,
+.custom-select select::picker(select) {
 	appearance: base-select;
 }
 
-.custom-select {
+.custom-select select {
 	&::picker-icon {
 		display: none;
 	}
@@ -46,11 +46,5 @@
 			background: var(--brand);
 			color: var(--on-brand);
 		}
-	}
-
-	& legend {
-		padding-inline: var(--size-3);
-		padding-block-end: var(--size-1);
-		font-weight: bold;
 	}
 }

@@ -1,8 +1,7 @@
 ---
-import PageLayout from "@/layouts/PageLayout.astro";
-import { Image, getImage } from "astro:assets";
-import { ChevronLeft, ChevronRight, GalleryHorizontal, LayoutGrid, List, X } from "@lucide/astro";
 import type { ImageMetadata } from "astro";
+import Collection, { type CollectionItem } from "@fylgja/astro/components/Collection.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
 import StoreIcons from "@/assets/stores.svg?url";
 import dataJson from "./data.json";
 
@@ -12,7 +11,7 @@ interface VinylRecord {
 	year?: number;
 	genres?: string[];
 	collection?: string;
-	image?: string;
+	image: string;
 	back?: string;
 	vinyl?: string;
 	gallery?: { image: string; label: string }[];
@@ -32,75 +31,50 @@ const recordLinks = [
 	{ key: "fangamer", name: "Fangamer" },
 ] as const;
 
-const views = [
-	{ value: "drawer", label: "Drawer", icon: GalleryHorizontal },
-	{ value: "grid", label: "Grid", icon: LayoutGrid },
-	{ value: "list", label: "List", icon: List },
-];
+const images = import.meta.glob<ImageMetadata>("./assets/*.{jpg,jpeg,png,webp,avif}", {
+	eager: true,
+	import: "default",
+});
 
-const allRecords = dataJson.records as VinylRecord[];
-const records = allRecords.filter((record) => !record.draft);
-const hasDrafts = records.length < allRecords.length;
-
-const imageGlob = import.meta.glob<{ default: ImageMetadata }>(
-	"./assets/*.{jpg,jpeg,png,webp,avif}",
-);
-const images: Record<string, ImageMetadata> = Object.fromEntries(
-	await Promise.all(
-		Object.entries(imageGlob).map(async ([path, loader]) => {
-			const mod = await loader();
-			return [path.replace("./assets/", ""), mod.default];
-		}),
-	),
-);
-
-// Drafts go last so the eagerly loaded covers are the ones shown by default.
-const sortedRecords = allRecords.toSorted(
-	(a, b) =>
-		Number(a.draft ?? false) - Number(b.draft ?? false) ||
-		(b.year ?? 0) - (a.year ?? 0) ||
-		a.title.localeCompare(b.title),
-);
-const genres = [...new Set(records.flatMap((record) => record.genres ?? []))].sort();
-const collections = [...new Set(records.flatMap((record) => record.collection ?? []))].sort();
-
-const THUMB_SIZE = 160;
+/**
+ * @param file File name in the assets folder.
+ * @returns The imported image.
+ */
+function imageOf(file: string) {
+	const image = images[`./assets/${file}`];
+	if (!image) throw new Error(`Vinyl image not found: ${file}`);
+	return image;
+}
 
 /**
  * @param record
- * @returns The images to page through in the lightbox, cover first.
+ * @returns The record in the shape of the Collection component.
  */
-async function galleryOf(record: VinylRecord) {
-	const views = [
-		{ file: record.image, label: "Cover" },
-		{ file: record.back, label: "Back cover" },
-		{ file: record.vinyl, label: "Vinyl" },
-		...(record.gallery ?? []).map(({ image, label }) => ({ file: image, label })),
-	].filter(({ file }) => file && images[file]);
+function toItem(record: VinylRecord): CollectionItem {
+	const gallery = [
+		{ image: record.back, label: "Back cover" },
+		{ image: record.vinyl, label: "Vinyl" },
+		...(record.gallery ?? []),
+	];
 
-	return Promise.all(
-		views.map(async ({ file, label }) => {
-			const [full, thumb] = await Promise.all([
-				getImage({ src: images[file!] }),
-				getImage({
-					src: images[file!],
-					width: THUMB_SIZE,
-					height: THUMB_SIZE,
-					fit: "cover",
-				}),
-			]);
-			return { src: full.src, thumb: thumb.src, label };
+	return {
+		title: record.title,
+		subtitle: record.artist,
+		year: record.year,
+		tags: record.genres,
+		group: record.collection,
+		draft: record.draft,
+		image: imageOf(record.image),
+		gallery: gallery.flatMap(({ image, label }) => (image ? { src: imageOf(image), label } : [])),
+		links: recordLinks.flatMap(({ key, name }) => {
+			const url = record[key];
+			return url ? { url, name, icon: `${StoreIcons}#${key}` } : [];
 		}),
-	);
+	};
 }
 
-const galleries = new Map(
-	await Promise.all(
-		sortedRecords.map(async (record) => [record, await galleryOf(record)] as const),
-	),
-);
-
-const maxGallerySize = Math.max(...[...galleries.values()].map((gallery) => gallery.length));
+const items = (dataJson.records as VinylRecord[]).map(toItem);
+const total = items.filter((item) => !item.draft).length;
 
 const pageTitle = "My Vinyl Collection";
 const pageDescription =
@@ -121,174 +95,24 @@ const pageDescription =
 		{pageDescription} Curious where it began? Read <a href="#how-it-started">how it started</a>.
 	</p>
 
-	{records.length > 0 ? (
-		<vinyl-records class="block" data-view="drawer">
-			<form aria-label="Sort and filter records" class="filters gap mx-auto">
-				<div
-					role="group"
-					aria-label="View"
-					class="input-group --merge view-toggle"
-					style="--mx: 0 auto"
-				>
-					{views.map(({ value, label, icon: Icon }, i) => (
-						<label class="btn" title={label}>
-							<input
-								type="radio"
-								name="view"
-								value={value}
-								checked={i === 0}
-								aria-label={label}
-							/>
-							<Icon size={24} aria-hidden="true" />
-						</label>
-					))}
-				</div>
-				<label>
-					<span class="sr-only">Sort by</span>
-					<select name="sort" class="custom-select">
-						<option value="year-desc">Newest first</option>
-						<option value="year-asc">Oldest first</option>
-						<option value="title">By Title</option>
-						<option value="artist">By Artist</option>
-						<option value="collection">By Collection</option>
-					</select>
-				</label>
-				<label>
-					<span class="sr-only">Filter</span>
-					<select name="filter" class="custom-select">
-						<option value="">All records</option>
-						{collections.length > 0 && (
-							<optgroup label="Collections">
-								<legend>Collections</legend>
-								{collections.map((collection) => (
-									<option value={`collection:${collection}`}>{collection}</option>
-								))}
-							</optgroup>
-						)}
-						{genres.length > 0 && (
-							<optgroup label="Genres">
-								<legend>Genres</legend>
-								{genres.map((genre) => (
-									<option value={`genre:${genre}`}>{genre}</option>
-								))}
-							</optgroup>
-						)}
-						{hasDrafts && <option value="draft">Coming soon</option>}
-					</select>
-				</label>
-			</form>
-			<p aria-live="polite" class="text-sm text-muted">
-				{records.length} {records.length === 1 ? "record" : "records"}
-			</p>
-			<ul role="list" class="records auto-grid gap scroll-mask" style="--max-col-size: 20rem">
-				{sortedRecords.map((record, i) => (
-					<li
-						data-title={record.title}
-						data-artist={record.artist}
-						data-year={record.year}
-						data-genres={record.genres?.join("|")}
-						data-draft={record.draft}
-						hidden={record.draft}
-						data-collection={record.collection}
-					>
-						{record.image && images[record.image] && (
-							<button
-								type="button"
-								class="cover"
-								aria-label={`View images of ${record.title}`}
-								data-gallery={JSON.stringify(galleries.get(record))}
-							>
-								<Image
-									src={images[record.image]}
-									alt=""
-									width={640}
-									height={640}
-									class="w-full"
-									loading={i < 4 ? "eager" : "lazy"}
-								/>
-							</button>
-						)}
-						<p class="text-sm">
-							<strong>{record.title}</strong>
-							<br />
-							<span class="text-muted">
-								{record.artist}
-								{record.year && `, ${record.year}`}
-							</span>
-							<span class="genres text-muted">{record.genres?.join(", ")}</span>
-						</p>
-						<ul role="list" class="links inline-flex flex-wrap gap-sm">
-							{recordLinks.map(
-								({ key, name }) =>
-									record[key] && (
-										<li>
-											<a
-												href={record[key]}
-												target="_blank"
-												rel="noopener noreferrer"
-												title={name}
-												aria-label={`${record.title} on ${name}`}
-											>
-												<svg
-													width="20"
-													height="20"
-													fill="currentcolor"
-													aria-hidden="true"
-												>
-													<use href={`${StoreIcons}#${key}`} />
-												</svg>
-											</a>
-										</li>
-									),
-							)}
-						</ul>
-					</li>
-				))}
-			</ul>
-			<div class="drawer-nav flex gap-sm">
-				<button type="button" data-step="-1" aria-label="Previous record">
-					<ChevronLeft aria-hidden="true" />
-				</button>
-				<button type="button" data-step="1" aria-label="Next record">
-					<ChevronRight aria-hidden="true" />
-				</button>
-			</div>
-			<dialog
-				id="record-gallery"
-				closedby="any"
-				aria-label="Record images"
-				class="gallery w-full h-full open:flex"
-				style={{
-					"--p": 0,
-					"--backdrop": "hsl(0 0% 0% / 85%)",
-					"--dialog-bg": "transparent",
-					"--dialog-shadow": "none",
-					"--dialog-translate-y": 0,
-				}}
-			>
-				<img src="data:," alt="" class="gallery-image" />
-				<p class="text-sm"></p>
-				<div class="gallery-thumbs flex gap-sm">
-					{Array.from({ length: maxGallerySize }, (_, index) => (
-						<button type="button" data-thumb={index} hidden>
-							<img src="data:," alt="" width="72" height="72" />
-						</button>
-					))}
-				</div>
-				<button
-					type="button"
-					command="close"
-					commandfor="record-gallery"
-					class="gallery-close"
-					aria-label="Close"
-				>
-					<X aria-hidden="true" />
-				</button>
-			</dialog>
-		</vinyl-records>
-	) : (
-		<p class="text-muted">No records listed yet.</p>
-	)}
+	<Collection
+		items={items}
+		singular="record"
+		plural="records"
+		tagLabel="Filter"
+		allTagsLabel="All records"
+		groupsLabel="Collections"
+		tagsLabel="Genres"
+		storageKey="vinyl-view"
+		sorts={[
+			{ value: "year-desc", label: "Newest first" },
+			{ value: "year-asc", label: "Oldest first" },
+			{ value: "title", label: "By Title" },
+			{ value: "subtitle", label: "By Artist" },
+			{ value: "group", label: "By Collection" },
+		]}
+		class="custom-select"
+	/>
 
 	<section aria-labelledby="how-it-started" class="story flow">
 		<h2 id="how-it-started">How it started</h2>
@@ -300,7 +124,7 @@ const pageDescription =
 			picking up a few before they were gone.
 		</p>
 		<p>
-			That has grown into the {records.length} records you see here. I mostly stick to
+			That has grown into the {total} records you see here. I mostly stick to
 			soundtracks from games, with a few exceptions.
 			<br />
 			Some are film, series and anime soundtracks, like Cowboy Bebop and One Piece, and there
@@ -309,19 +133,7 @@ const pageDescription =
 	</section>
 </PageLayout>
 
-<script>
-	import "@/components/VinylRecords/element.js";
-</script>
-
 <style>
-	vinyl-records:not(:defined) :is(form, .drawer-nav) {
-		display: none;
-	}
-
-	.records {
-		margin-block-start: var(--size-4);
-	}
-
 	.story {
 		margin-block-start: var(--size-12);
 		margin-inline: auto;
@@ -329,300 +141,30 @@ const pageDescription =
 		max-inline-size: var(--size-content);
 	}
 
-	.filters {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	:global(.custom-select .collection-views) {
+		margin-inline-end: auto;
+	}
 
-		@media (width >= 640px) {
-			display: flex;
-			flex-wrap: wrap;
+	:global(.custom-select [name="filter"]) {
+		&::picker(select) {
+			inline-size: min(56rem, 100vw - var(--size-8));
+			position-area: block-end span-inline-start;
 		}
-	}
 
-	.filters select {
-		width: 100%;
-	}
+		& :global(optgroup) {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(min(var(--col-size, 9rem), 100%), 1fr));
+			gap: var(--size-1) var(--size-3);
+			margin-block: var(--size-6);
 
-	.filters [name="filter"]::picker(select) {
-		inline-size: min(56rem, 100vw - var(--size-8));
-		position-area: block-end span-inline-start;
-	}
-
-	.filters optgroup {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(var(--col-size, 9rem), 100%), 1fr));
-		gap: var(--size-1) var(--size-3);
-		margin-block: var(--size-6);
-
-		@media (width >= 640px) {
-			--col-size: 12rem;
-		}
-	}
-
-	.filters legend {
-		grid-column: 1 / -1;
-	}
-
-	.view-toggle {
-		--btn-px: var(--size-3);
-		--btn-py: var(--size-2);
-		--btn-stroke: color-mix(in oklab, var(--root-bg) 70%, var(--root-fg));
-		--btn-active-bg: var(--brand);
-		--btn-active-color: var(--on-brand);
-		grid-column: 1 / -1;
-		justify-self: start;
-		align-self: flex-end;
-	}
-
-	.cover {
-		--btn-px: 0;
-		--btn-py: 0;
-		--btn-radius: 0;
-		--btn-border-width: 0;
-		--btn-bg: transparent;
-		--btn-hover-bg: transparent;
-		--outline-offset: -4px;
-		display: block;
-		width: 100%;
-		cursor: zoom-in;
-	}
-
-	.gallery {
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: var(--size-3);
-		padding: var(--size-4);
-		color: white;
-	}
-
-	.gallery p {
-		margin: 0;
-		text-align: center;
-	}
-
-	.gallery-image {
-		flex: 0 1 auto;
-		min-height: 0;
-		max-width: 100%;
-		object-fit: contain;
-	}
-
-	.gallery-thumbs button {
-		--btn-px: 0;
-		--btn-py: 0;
-		--btn-border-width: 0;
-		--btn-bg: transparent;
-		--btn-hover-bg: transparent;
-		opacity: 0.6;
-
-		&[aria-current="true"] {
-			opacity: 1;
-			outline: 2px solid white;
-			outline-offset: 2px;
-		}
-	}
-
-	.gallery-thumbs img {
-		display: block;
-		width: var(--size-16);
-		height: var(--size-16);
-		object-fit: cover;
-	}
-
-	.gallery-close {
-		position: absolute;
-		inset-block-start: var(--size-3);
-		inset-inline-end: var(--size-3);
-		--btn-bg: hsl(0 0% 100% / 15%);
-		--btn-hover-bg: hsl(0 0% 100% / 30%);
-		--btn-color: white;
-	}
-
-	.records img {
-		aspect-ratio: 1;
-		object-fit: cover;
-	}
-
-	.records p,
-	.links {
-		margin-block: var(--size-2) 0;
-	}
-
-	.links {
-		--list-flow: 0;
-		padding-inline-start: 0;
-
-		a {
-			display: block;
-			padding: var(--size-1);
-			transition: scale 0.2s var(--ease-3);
-
-			&:is(:hover, :focus-visible) {
-				scale: 1.2;
+			@media (width >= 640px) {
+				--col-size: 12rem;
 			}
 		}
 
-		svg {
-			display: block;
-		}
-	}
-
-	[data-view="list"] .records {
-		--list-flow: 0;
-		grid-template-columns: 1fr;
-		gap: 0;
-	}
-
-	[data-view="list"] .records > li:not([hidden]) {
-		--thumb-size: calc(var(--size-16) * 4 / 3);
-		display: grid;
-		grid-template-columns: var(--thumb-size) 1fr;
-		align-items: center;
-		column-gap: var(--size-4);
-		padding-block: var(--size-2);
-		border-block-end: 1px solid oklch(from var(--root-fg) l c h / 10%);
-
-		@media (width >= 640px) {
-			grid-template-columns: var(--thumb-size) 1fr auto;
-		}
-	}
-
-	[data-view="list"] .records > li > .cover {
-		@media (width < 640px) {
-			grid-row: span 2;
-		}
-	}
-
-	[data-view="list"] .records p,
-	[data-view="list"] .links {
-		margin-block: 0;
-	}
-
-	.genres {
-		display: none;
-		font-size: 0.875em;
-	}
-
-	[data-view="list"] .genres {
-		display: block;
-	}
-
-	[data-view="list"] .links {
-		grid-column: 2;
-
-		@media (width >= 640px) {
-			grid-column: 3;
-		}
-	}
-
-	vinyl-records:not([data-view="drawer"]) .drawer-nav {
-		display: none;
-	}
-
-	.drawer-nav {
-		justify-content: center;
-		margin-block-start: var(--size-4);
-	}
-
-	[data-view="drawer"] .records {
-		--cover: min(20rem, 70vw);
-		--overlap: 0px;
-		--drawer-gap: var(--size-4);
-		--mask-size: var(--size-16);
-		position: relative;
-		display: flex;
-		gap: var(--drawer-gap);
-		padding-block: var(--size-4);
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-	}
-
-	/* Spacers instead of padding, as Firefox cuts the end padding short next to negative margins. */
-	[data-view="drawer"] .records::before,
-	[data-view="drawer"] .records::after {
-		content: "";
-		flex: 0 0 calc(50% - var(--cover) / 2 + var(--overlap) / 2 - var(--drawer-gap));
-	}
-
-	[data-view="drawer"] .records > li {
-		flex: 0 0 var(--cover);
-		margin-inline: calc(var(--overlap) / -2);
-		scroll-snap-align: center;
-		text-align: center;
-	}
-
-	[data-view="drawer"] .records .links {
-		justify-content: center;
-	}
-
-	/* Scroll snap measures transformed boxes, so the tilt goes on the image and not the snapped li. */
-	@supports (animation-timeline: view()) {
-		[data-view="drawer"] .records {
-			--overlap: calc(var(--cover) * 0.6);
-			--spread: calc(var(--cover) * 0.32);
-			--drawer-gap: 0px;
-			perspective: 70rem;
-		}
-
-		[data-view="drawer"] .records > li {
-			transform-style: preserve-3d;
-			animation: drawer-stack linear both;
-			animation-timeline: view(inline);
-		}
-
-		[data-view="drawer"] .records > li > .cover {
-			animation: drawer-tilt linear both;
-			animation-timeline: view(inline);
-		}
-
-		[data-view="drawer"] .records > li > :not(.cover) {
-			animation: drawer-label linear both;
-			animation-timeline: view(inline);
-		}
-	}
-
-	@keyframes drawer-stack {
-		0%,
-		100% {
-			z-index: 1;
-		}
-
-		50% {
-			z-index: 100;
-		}
-	}
-
-	@keyframes drawer-tilt {
-		0%,
-		41% {
-			transform: translateX(var(--spread)) rotateY(-62deg) scale(0.85);
-		}
-
-		50% {
-			transform: none;
-		}
-
-		59%,
-		100% {
-			transform: translateX(calc(var(--spread) * -1)) rotateY(62deg) scale(0.85);
-		}
-	}
-
-	@keyframes drawer-label {
-		0%,
-		46%,
-		54%,
-		100% {
-			visibility: hidden;
-			opacity: 0;
-		}
-
-		50% {
-			visibility: visible;
-			opacity: 1;
+		/* The label can't span the columns, so start the options on the row below it. */
+		& :global(optgroup > option:first-child) {
+			grid-column-start: 1;
 		}
 	}
 </style>
